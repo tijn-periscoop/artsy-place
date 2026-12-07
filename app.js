@@ -1,4 +1,4 @@
-// Artsy Place – gedeelde opbouw en effecten
+// Studio Bakker – gedeelde opbouw en effecten
 (function () {
   const S = window.SITE;
   const page = document.body.dataset.page;
@@ -17,7 +17,7 @@
     ["Contact", `mailto:${S.studio.email}`, "contact"],
   ];
   const navLinks = links.map(([l, h, k]) => `<a href="${h}"${k === page ? ' class="is-current" aria-current="page"' : ""}>${l}</a>`).join("");
-  const logo = `<a class="logo" href="index.html" aria-label="${esc(S.studio.name)} home">Artsy<br>Place</a>`;
+  const logo = `<a class="logo" href="index.html" aria-label="${esc(S.studio.name)} home">Studio<br>Bakker</a>`;
 
   document.body.insertAdjacentHTML(
     "afterbegin",
