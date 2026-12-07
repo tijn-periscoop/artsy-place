@@ -126,7 +126,7 @@
     ["Contact", `mailto:${S.studio.email}`, "contact"],
   ];
   const navLinks = links.map(([l, h, k]) => `<a href="${h}"${k === page ? ' class="is-current" aria-current="page"' : ""}>${l}</a>`).join("");
-  const logo = `<a class="logo" href="/" aria-label="${esc(S.studio.name)} home">Studio<br>Bakker</a>`;
+  const logo = `<a class="logo" href="/" aria-label="${esc(S.studio.name)} home">Studio Bakker</a>`;
 
   document.body.insertAdjacentHTML(
     "afterbegin",
@@ -216,7 +216,7 @@
     main.innerHTML = `<div class="page"><div class="work-grid">${S.projects
       .map(
         (p) => `<a class="card" href="${projectUrl(p)}" data-aos>
-          <div class="card__media">${media(p, "", 1024)}</div><h2 class="card__title t-body">${esc(p.title)}</h2></a>`
+          <div class="card__media">${media(p, "", 1024)}<div class="card__hover" aria-hidden="true"><span class="card__hover-title">${esc(p.title)}</span><span>${p.year} ${esc(String(p.disciplines || "").split(",")[0])}</span></div></div><h2 class="card__title t-body">${esc(p.title)}</h2></a>`
       )
       .join("")}</div></div>`;
   }
