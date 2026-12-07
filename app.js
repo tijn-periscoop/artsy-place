@@ -1,0 +1,152 @@
+// Artsy Place – gedeelde opbouw en effecten
+(function () {
+  const S = window.SITE;
+  const page = document.body.dataset.page;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+  const media = (p, cls = "") =>
+    p.video
+      ? `<video class="${cls}" src="${esc(p.video)}" poster="${esc(p.hero)}" autoplay muted loop playsinline></video>`
+      : p.hero ? `<img class="${cls}" src="${esc(p.hero)}" alt="${esc(p.title)}" loading="lazy">` : "";
+
+  // ---------- Header, menu en footer ----------
+  const links = [
+    ["Work", "work.html", "work"],
+    ["Index", "projects.html", "index"],
+    ["Information", "information.html", "information"],
+    ["Contact", `mailto:${S.studio.email}`, "contact"],
+  ];
+  const navLinks = links.map(([l, h, k]) => `<a href="${h}"${k === page ? ' class="is-current" aria-current="page"' : ""}>${l}</a>`).join("");
+  const logo = `<a class="logo" href="index.html" aria-label="${esc(S.studio.name)} home">Artsy<br>Place</a>`;
+
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<header class="site-header">${logo}<nav class="nav" aria-label="Hoofdmenu">${navLinks}</nav>
+      <button class="burger" aria-label="Menu openen" aria-expanded="false"><span></span><span></span><span></span></button></header>
+     <div class="menu" aria-hidden="true">
+       <div class="menu__top">${logo}<button class="menu__close" aria-label="Menu sluiten"><span></span><span></span></button></div>
+       <nav class="menu__links t-menu">${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</nav>
+     </div>`
+  );
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<footer class="site-footer">
+       <p class="t-statement" data-aos>We ontmoeten graag nieuwe mensen. Bel ons op ${esc(S.studio.phone)}, mail naar
+       <a class="u-link" href="mailto:${esc(S.studio.email)}">${esc(S.studio.email)}</a> of kom langs in de studio.</p>
+       <div class="site-footer__row"><a href="${esc(S.studio.instagram)}" target="_blank" rel="noopener">Instagram</a>
+       <span class="t-grey">© ${new Date().getFullYear()} ${esc(S.studio.name)}</span></div>
+     </footer>`
+  );
+
+  const menu = document.querySelector(".menu");
+  const burger = document.querySelector(".burger");
+  const setMenu = (open) => {
+    menu.classList.toggle("is-open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    burger.setAttribute("aria-expanded", String(open));
+    window.__lenis && (open ? window.__lenis.stop() : window.__lenis.start());
+  };
+  burger.addEventListener("click", () => setMenu(true));
+  menu.querySelector(".menu__close").addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+  // ---------- Pagina-inhoud ----------
+  const main = document.querySelector("main");
+
+  if (page === "home") {
+    const list = S.projects.filter((p) => p.home);
+    main.innerHTML = `<div class="home-stage">${list
+      .map(
+        (p, i) => `<section class="home-slot">
+          <a class="home-project${i === 0 ? " is-active" : ""}" href="${projectUrl(p)}">${media(p)}
+          <span class="home-project__title t-large">${esc(p.title)}</span></a></section>`
+      )
+      .join("")}</div>`;
+    const slots = [...main.querySelectorAll(".home-slot")];
+    const swap = () => {
+      const mid = window.innerHeight / 2;
+      slots.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        s.firstElementChild.classList.toggle("is-active", r.top <= mid && r.bottom > mid);
+      });
+    };
+    window.addEventListener("scroll", swap, { passive: true });
+    window.addEventListener("resize", swap);
+    swap();
+  }
+
+  if (page === "work") {
+    main.innerHTML = `<div class="page"><div class="work-grid">${S.projects
+      .map(
+        (p) => `<a class="card" href="${projectUrl(p)}" data-aos>
+          <div class="card__media">${media(p)}</div><h2 class="card__title t-body">${esc(p.title)}</h2></a>`
+      )
+      .join("")}</div></div>`;
+  }
+
+  if (page === "index") {
+    main.innerHTML = `<div class="page">${[...S.projects]
+      .sort((a, b) => b.year - a.year)
+      .map(
+        (p) => `<a class="index-row t-large" href="${projectUrl(p)}">
+          <span class="index-row__main"><span style="display:block">${esc(p.title)}</span><span>${esc(p.disciplines)}</span></span>
+          <span class="index-row__year">${p.year}</span></a>`
+      )
+      .join("")}</div>`;
+  }
+
+  if (page === "information") {
+    main.innerHTML = `<div class="page"><p class="t-statement" data-aos>${esc(S.studio.about)}</p>
+      <div class="info-lists" data-aos>${S.studio.lists
+        .map((l) => `<div class="t-grey"><p>${esc(l.title)}:</p>${l.items.map((i) => `<p>${esc(i)}</p>`).join("")}</div>`)
+        .join("")}</div></div>`;
+  }
+
+  if (page === "project") {
+    const slug = new URLSearchParams(location.search).get("p");
+    const idx = Math.max(0, S.projects.findIndex((p) => p.slug === slug));
+    const p = S.projects[idx];
+    const next = S.projects[(idx + 1) % S.projects.length];
+    document.title = `${p.title} – ${S.studio.name}`;
+    main.innerHTML = `
+      <div class="project-hero">${media(p)}</div>
+      <div class="curtain">
+        <section class="project-title"><h1 class="t-title" data-aos>${esc(p.title)}</h1></section>
+        <section class="project-meta"><p data-aos>Onze diensten</p>
+          <div data-aos><p>Klant: ${esc(p.client)}</p><p>Discipline: ${esc(p.disciplines)}</p><p>Jaar: ${p.year}</p></div></section>
+        <section class="project-intro t-large" data-aos>${p.intro.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
+        <section class="project-gallery">${p.gallery
+          .map((g) => `<figure data-aos><img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy"></figure>`)
+          .join("")}</section>
+        <section class="project-next"><p class="t-grey">Volgend project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
+      </div>`;
+  }
+
+  // ---------- Inschalen bij in beeld komen ----------
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))),
+    { rootMargin: "0px 0px -10% 0px" }
+  );
+  document.querySelectorAll("[data-aos]").forEach((el) => io.observe(el));
+
+  // ---------- Vloeiend scrollen (Lenis) ----------
+  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+
+  // ---------- Paginaovergang ----------
+  requestAnimationFrame(() => document.body.classList.add("is-ready"));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.protocol === "mailto:") return;
+    e.preventDefault();
+    document.body.classList.add("is-leaving");
+    setTimeout(() => (location.href = url.href), 350);
+  });
+  window.addEventListener("pageshow", (e) => e.persisted && document.body.classList.remove("is-leaving"));
+})();
