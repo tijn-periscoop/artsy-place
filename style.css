@@ -274,3 +274,13 @@ body { font-family: var(--font); }
 .pj-title, .pj-statement, .ab-name, .ab-heading, .ab-statement, .t-statement, .t-title, .t-menu { letter-spacing: 0.03em; line-height: 0.95; }
 .card__title { font-family: var(--font); font-size: 16px; letter-spacing: 0; }
 .pj-meta, .pj-body, .ab-block, .index-row, .site-footer__row, .cursor span, .clock { font-family: var(--font); }
+
+/* ---------- Work hover (after From Form): dark panel with title, year and discipline ---------- */
+.card__media { border-radius: 4px; }
+.card__hover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 20px; background: #1d1d1b; color: var(--white); font-family: var(--font); font-size: 13px; line-height: 1.35; text-align: center; opacity: 0; transition: opacity 0.15s linear; }
+.card__hover-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.card:hover .card__hover, .card:focus-visible .card__hover { opacity: 1; }
+.card:hover .card__title { color: var(--white); }
+
+/* Logo in the same type style as the menu: one line, bold, uppercase, wide spacing */
+.logo { font-size: 14px; line-height: 1; letter-spacing: 0.12em; white-space: nowrap; }
