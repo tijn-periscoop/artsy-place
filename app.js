@@ -100,11 +100,37 @@
   }
 
   if (page === "about" || page === "information") {
-    main.innerHTML = `<div class="page">${[].concat(S.studio.about).map((t) => `<p class="t-statement" data-aos>${esc(t)}</p>`).join("")}
-      <div class="info-lists" data-aos>${S.studio.lists
-        .map((l) => `<div class="t-grey"><p>${esc(l.title)}:</p>${l.items.map((i) => `<p>${esc(i)}</p>`).join("")}</div>`)
-        .join("")}</div></div>`;
+    // Layout after Mouthwash Studio: name + large statement, information column, approach
+    const name = S.studio.name;
+    const paras = [].concat(S.studio.about);
+    const lead = paras[0].startsWith(name) ? paras[0].slice(name.length).trim() : paras[0];
+    const intro = [lead, ...paras.slice(1, paras.length > 2 ? -1 : undefined)].join(" ");
+    const approach = paras.length > 2 ? paras[paras.length - 1] : "";
+    const phoneOk = S.studio.phone && !/00 00 00 00/.test(S.studio.phone);
+    const contact = [
+      ["Email", `<a href="mailto:${esc(S.studio.email)}">${esc(S.studio.email)}</a>`],
+      phoneOk ? ["Phone", `<a href="tel:${esc(S.studio.phone.replace(/[^+\d]/g, ""))}">${esc(S.studio.phone)}</a>`] : null,
+      ["Instagram", `<a href="${esc(S.studio.instagram)}" target="_blank" rel="noopener">Instagram</a>`],
+    ].filter(Boolean);
+
+    main.innerHTML = `<div class="ab">
+      <section class="ab-intro">
+        <h1 class="ab-name" data-aos>${esc(name)}</h1>
+        <p class="ab-statement" data-aos>${esc(intro)}</p>
+      </section>
+      <section class="ab-row">
+        <h2 class="ab-heading" data-aos>Information</h2>
+        <div class="ab-col">
+          <div class="ab-block" data-aos><h3>Contact</h3>${contact.map(([l, val]) => `<p class="ab-sub">${l}</p><p>${val}</p>`).join("")}</div>
+          ${S.studio.lists
+            .map((l) => `<div class="ab-block" data-aos><h3>${esc(l.title)}</h3>${l.items.map((i) => `<p>${esc(i)}</p>`).join("")}</div>`)
+            .join("")}
+        </div>
+      </section>
+      ${approach ? `<section class="ab-row ab-approach"><h2 class="ab-heading" data-aos>Approach</h2><p class="ab-statement" data-aos>${esc(approach)}</p></section>` : ""}
+    </div>`;
   }
+
 
   if (page === "project") {
     const slug = new URLSearchParams(location.search).get("p");
