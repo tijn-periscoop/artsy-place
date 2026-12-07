@@ -1,9 +1,9 @@
 // =============================================================
-//  Studio Bakker – site-inhoud
-//  Pas hier de studiogegevens en projecten aan.
-//  Volgorde van projecten = volgorde op de site (Work, Index, Home).
-//  "home: true" zet een project op de homepage.
-//  "video" is optioneel (mp4); die speelt dan af in plaats van het hoofdbeeld.
+//  Studio Bakker – site content
+//  Edit the studio details and projects here.
+//  Project order = order on the site (Work, Index, Home).
+//  "home: true" puts a project on the homepage.
+//  "video" (mp4) or "youtube" (video id) is optional and replaces the main image.
 // =============================================================
 
 const P = "https://periscoopagency.com/wp-content/uploads/";
@@ -14,12 +14,15 @@ window.SITE = {
     phone: "+31 (0)6 00 00 00 00",
     email: "hallo@artsyplace.nl",
     instagram: "https://instagram.com",
-    about:
-      "Studio Bakker is een ontwerpstudio voor creatieve richting, fotografie en grafisch ontwerp. We werken lokaal en internationaal, gaan graag langdurige samenwerkingen aan en bouwen aan een netwerk van makers die elkaar versterken.",
+    about: [
+      "Studio Bakker is the independent design studio of Tijn Bakker, working across graphic design, art direction, creative direction and photography.",
+      "The studio helps brands find their visual voice and tell their story with conviction, from the first idea to the final image. Every project starts with the culture around a brand: who it speaks to, where it comes from and what makes it real.",
+      "That insight becomes campaigns, identities, films and imagery that feel considered and true to the brand. Studio Bakker has worked for adidas Originals, New Balance, PUMA, Clarks Originals and Alpha Industries, and values long-term collaborations built on trust.",
+    ],
     lists: [
-      { title: "Geselecteerde klanten", items: ["adidas Originals", "New Balance", "PUMA", "Clarks Originals", "Alpha Industries", "Jack Daniel’s", "Marc O’Polo", "Calico Club /"] },
-      { title: "Diensten", items: ["Brand experience", "Event & stand design", "Product & packaging design", "Graphic design", "Film & campagne"] },
-      { title: "Team", items: ["Naam Achternaam (oprichter)", "Naam Achternaam (oprichter)", "Naam Achternaam", "Naam Achternaam"] },
+      { title: "Selected clients", items: ["adidas Originals", "New Balance", "PUMA", "Clarks Originals", "Alpha Industries", "Jack Daniel’s", "Marc O’Polo", "Calico Club /"] },
+      { title: "Services", items: ["Creative direction", "Art direction", "Graphic design", "Photography", "Campaign & film", "Packaging & product design", "Event & stand design"] },
+      { title: "Studio", items: ["Tijn Bakker – founder, designer & creative director"] },
     ],
   },
 
