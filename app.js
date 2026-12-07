@@ -201,8 +201,8 @@
         onReady: (e) => {
           const p = e.target;
           p.mute();
-          // autoplay start de video zelf; alleen ingrijpen als hij na 1,5 s nog stilstaat (anders toont YouTube een icoon)
-          setTimeout(() => { if (p.getPlayerState() !== YT.PlayerState.PLAYING) p.playVideo(); }, 1500);
+          // autoplay starts the video; only step in if it has not started or is paused (calling play while loading shows a YouTube icon)
+          setTimeout(() => { if ([-1, YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(p.getPlayerState())) p.playVideo(); }, 1500);
         },
         onStateChange: (e) => {
           const p = e.target;
@@ -225,7 +225,7 @@
             hidePlayer();
             if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
             p.mute();
-            setTimeout(() => { if (p.getPlayerState() !== YT.PlayerState.PLAYING) p.playVideo(); }, 400);
+            setTimeout(() => { if ([-1, YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(p.getPlayerState())) p.playVideo(); }, 400);
           }
         },
       },
