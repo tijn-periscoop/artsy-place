@@ -155,30 +155,36 @@
   window.addEventListener("pageshow", (e) => e.persisted && document.body.classList.remove("is-leaving"));
 })();
 
-// ---------- YouTube-video's: pas tonen als ze spelen en zelf herhalen (geen YouTube-titel of eindscherm) ----------
+// ---------- YouTube-video's: alleen zichtbaar als ze echt spelen (geen titel, logo, playknop of laadicoon) ----------
 (function () {
   const frames = document.querySelectorAll(".yt iframe");
   if (!frames.length) return;
   const start = () => frames.forEach((f) => {
     const wrap = f.closest(".yt");
-    let timer, show;
+    let loop, show, hide;
+    const hidePlayer = () => { clearTimeout(show); wrap.classList.remove("is-playing"); };
     new YT.Player(f, {
       events: {
         onReady: (e) => { e.target.mute(); e.target.playVideo(); },
         onStateChange: (e) => {
           const p = e.target;
-          clearTimeout(show);
+          clearTimeout(hide);
           if (e.data === YT.PlayerState.PLAYING) {
-            // pas tonen als de video echt loopt: geen titel, knop of laadicoon van YouTube in beeld
-            show = setTimeout(() => wrap.classList.add("is-playing"), 1200);
-            clearInterval(timer);
-            timer = setInterval(() => {
+            // pas na 2,5 seconde tonen: dan is de titelbalk van YouTube weer verdwenen
+            clearTimeout(show);
+            show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 150 : 2500);
+            wrap.classList.add("was-shown");
+            clearInterval(loop);
+            loop = setInterval(() => {
               const d = p.getDuration(), t = p.getCurrentTime();
               if (d && t > d - 0.6) p.seekTo(0, true);
             }, 200);
-          } else if (e.data !== YT.PlayerState.BUFFERING) {
-            // gepauzeerd, gestopt of niet gestart: terug naar de foto (geen playknop in beeld) en opnieuw starten
-            wrap.classList.remove("is-playing");
+          } else if (e.data === YT.PlayerState.BUFFERING) {
+            // kort laden (bij het herhalen) mag; duurt het langer, dan terug naar de foto
+            hide = setTimeout(hidePlayer, 300);
+          } else {
+            // gepauzeerd, gestopt of niet gestart: foto tonen en opnieuw starten
+            hidePlayer();
             if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
             p.mute();
             p.playVideo();
