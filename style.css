@@ -135,7 +135,7 @@ body[data-page="work"] { background: #000; }
 @media (max-width: 1199px) {
   .nav { display: none; }
   .burger { display: flex; }
-  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-grid { grid-template-columns: repeat(3, 1fr); gap: 64px 16px; }
   .t-large { font-size: 22px; }
   .t-title { font-size: 40px; }
   .t-statement { font-size: 28px; }
@@ -143,6 +143,9 @@ body[data-page="work"] { background: #000; }
 }
 
 /* ---------- Telefoon ---------- */
+@media (max-width: 999px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 809px) {
   .work-grid, .project-gallery { grid-template-columns: 1fr; }
   .work-grid { gap: 48px; padding-top: 16px; }
