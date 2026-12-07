@@ -1,5 +1,5 @@
 // =============================================================
-//  Artsy Place – site-inhoud
+//  Studio Bakker – site-inhoud
 //  Pas hier de studiogegevens en projecten aan.
 //  Volgorde van projecten = volgorde op de site (Work, Index, Home).
 //  "home: true" zet een project op de homepage.
@@ -10,12 +10,12 @@ const P = "https://periscoopagency.com/wp-content/uploads/";
 
 window.SITE = {
   studio: {
-    name: "Artsy Place",
+    name: "Studio Bakker",
     phone: "+31 (0)6 00 00 00 00",
     email: "hallo@artsyplace.nl",
     instagram: "https://instagram.com",
     about:
-      "Artsy Place is een ontwerpstudio voor creatieve richting, fotografie en grafisch ontwerp. We werken lokaal en internationaal, gaan graag langdurige samenwerkingen aan en bouwen aan een netwerk van makers die elkaar versterken.",
+      "Studio Bakker is een ontwerpstudio voor creatieve richting, fotografie en grafisch ontwerp. We werken lokaal en internationaal, gaan graag langdurige samenwerkingen aan en bouwen aan een netwerk van makers die elkaar versterken.",
     lists: [
       { title: "Geselecteerde klanten", items: ["adidas Originals", "New Balance", "PUMA", "Clarks Originals", "Alpha Industries", "Jack Daniel’s", "Marc O’Polo", "Calico Club /"] },
       { title: "Diensten", items: ["Brand experience", "Event & stand design", "Product & packaging design", "Graphic design", "Film & campagne"] },
