@@ -4,14 +4,99 @@
   const page = document.body.dataset.page;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
+  const img = (u, w) => (w && /framerusercontent\.com\/images\//.test(u) ? `${u.split("?")[0]}?scale-down-to=${w}` : u);
   const ytSrc = (id) =>
     `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-  const media = (p, cls = "") =>
+  // Videos and YouTube players only load while they are on screen (see "Media loading")
+  const media = (p, cls = "", w = 0) =>
     p.video
-      ? `<video class="${cls}" src="${esc(p.video)}" poster="${esc(p.hero)}" autoplay muted loop playsinline></video>`
+      ? `<video class="${cls}" data-src="${esc(p.video)}" poster="${esc(img(p.hero, w))}" muted loop playsinline preload="none"></video>`
       : p.youtube
-      ? `<div class="yt ${cls}" style="background-image:url('${esc(p.hero)}')"><iframe src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div>`
-      : p.hero ? `<img class="${cls}" src="${esc(p.hero)}" alt="${esc(p.title)}" loading="lazy">` : "";
+      ? `<div class="yt ${cls}" style="background-image:url('${esc(img(p.hero, w))}')"><iframe data-src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div>`
+      : p.hero ? `<img class="${cls}" src="${esc(img(p.hero, w))}" alt="${esc(p.title)}" loading="lazy">` : "";
+
+  // ---------- Media loading: videos and YouTube only load and play while visible ----------
+  const players = new Map();
+  const ytWaiting = [];
+  let ytLoading = false;
+  const canPlay = (p) => [-1, YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(p.getPlayerState());
+  const makePlayer = (f) => {
+    const wrap = f.closest(".yt");
+    let loop, hide;
+    const hidePlayer = () => { clearTimeout(wrap._show); wrap.classList.remove("is-playing"); };
+    players.set(f, new YT.Player(f, {
+      events: {
+        onReady: (e) => {
+          const p = e.target;
+          p.mute();
+          if (wrap.dataset.off === "1") return p.pauseVideo();
+          // autoplay starts the video; only step in if it has not started (calling play while loading shows a YouTube icon)
+          setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) p.playVideo(); }, 1500);
+        },
+        onStateChange: (e) => {
+          const p = e.target;
+          clearTimeout(hide);
+          if (e.data === YT.PlayerState.PLAYING) {
+            if (wrap.dataset.off === "1") return p.pauseVideo();
+            // only show once YouTube's start icon and title are gone
+            clearTimeout(wrap._show);
+            wrap._show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
+            wrap.classList.add("was-shown");
+            clearInterval(loop);
+            loop = setInterval(() => {
+              const d = p.getDuration(), t = p.getCurrentTime();
+              if (d && t > d - 0.6) p.seekTo(0, true);
+            }, 200);
+          } else if (e.data === YT.PlayerState.BUFFERING) {
+            hide = setTimeout(hidePlayer, 300);
+          } else {
+            // paused, stopped or not started: show the photo (no play button) and restart unless it is off screen
+            hidePlayer();
+            clearInterval(loop);
+            if (wrap.dataset.off === "1") return;
+            if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
+            p.mute();
+            setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) p.playVideo(); }, 400);
+          }
+        },
+      },
+    }));
+  };
+  const ensureYT = (f) => {
+    if (window.YT && window.YT.Player) return makePlayer(f);
+    ytWaiting.push(f);
+    if (ytLoading) return;
+    ytLoading = true;
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); ytWaiting.splice(0).forEach(makePlayer); };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  };
+  const mediaOn = (el) => {
+    if (!el) return;
+    if (el.tagName === "VIDEO") {
+      if (!el.getAttribute("src")) el.src = el.dataset.src;
+      el.muted = true;
+      const pr = el.play();
+      if (pr) pr.catch(() => {});
+    } else {
+      el.dataset.off = "0";
+      const f = el.querySelector("iframe");
+      if (!f.getAttribute("src")) { f.src = f.dataset.src; ensureYT(f); }
+      else { const p = players.get(f); if (p && p.playVideo) p.playVideo(); }
+    }
+  };
+  const mediaOff = (el) => {
+    if (!el) return;
+    if (el.tagName === "VIDEO") return el.pause();
+    el.dataset.off = "1";
+    clearTimeout(el._show);
+    el.classList.remove("is-playing");
+    const p = players.get(el.querySelector("iframe"));
+    if (p && p.pauseVideo) p.pauseVideo();
+  };
+  const mediaOf = (box) => box && box.querySelector("video[data-src], .yt");
 
   // ---------- Header, menu en footer ----------
   const links = [
@@ -71,7 +156,9 @@
       const mid = window.innerHeight / 2;
       slots.forEach((s) => {
         const r = s.getBoundingClientRect();
-        s.firstElementChild.classList.toggle("is-active", r.top <= mid && r.bottom > mid);
+        const active = r.top <= mid && r.bottom > mid;
+        s.firstElementChild.classList.toggle("is-active", active);
+        if (s._on !== active) { s._on = active; (active ? mediaOn : mediaOff)(mediaOf(s)); }
       });
     };
     window.addEventListener("scroll", swap, { passive: true });
@@ -83,7 +170,7 @@
     main.innerHTML = `<div class="page"><div class="work-grid">${S.projects
       .map(
         (p) => `<a class="card" href="${projectUrl(p)}" data-aos>
-          <div class="card__media">${media(p)}</div><h2 class="card__title t-body">${esc(p.title)}</h2></a>`
+          <div class="card__media">${media(p, "", 1024)}</div><h2 class="card__title t-body">${esc(p.title)}</h2></a>`
       )
       .join("")}</div></div>`;
   }
@@ -167,7 +254,7 @@
         <section class="pj-gallery">${p.gallery
           .map((g, i) => {
             const wide = i % 3 === 0 || (i === n - 1 && i % 3 === 1);
-            return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy"></figure>`;
+            return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(wide ? g : img(g, 1024))}" alt="${esc(p.title)}" loading="lazy"></figure>`;
           })
           .join("")}</section>
         <section class="project-next"><p class="t-grey">Next project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
@@ -185,7 +272,16 @@
   }
 
 
-  // ---------- Inschalen bij in beeld komen ----------
+  // Outside the homepage: start media when it comes on screen, pause it when it leaves
+  if (page !== "home") {
+    const els = document.querySelectorAll("video[data-src], .yt");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? mediaOn : mediaOff)(en.target)), { rootMargin: "200px 0px" });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach(mediaOn);
+  }
+
+  // ---------- Scale-in when coming into view ----------
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))),
     { rootMargin: "0px 0px -10% 0px" }
@@ -216,55 +312,4 @@
     setTimeout(() => (location.href = url.href), 350);
   });
   window.addEventListener("pageshow", (e) => e.persisted && document.body.classList.remove("is-leaving"));
-})();
-
-// ---------- YouTube-video's: alleen zichtbaar als ze echt spelen (geen titel, logo, playknop of laadicoon) ----------
-(function () {
-  const frames = document.querySelectorAll(".yt iframe");
-  if (!frames.length) return;
-  const start = () => frames.forEach((f) => {
-    const wrap = f.closest(".yt");
-    let loop, show, hide;
-    const hidePlayer = () => { clearTimeout(show); wrap.classList.remove("is-playing"); };
-    new YT.Player(f, {
-      events: {
-        onReady: (e) => {
-          const p = e.target;
-          p.mute();
-          // autoplay starts the video; only step in if it has not started or is paused (calling play while loading shows a YouTube icon)
-          setTimeout(() => { if ([-1, YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(p.getPlayerState())) p.playVideo(); }, 1500);
-        },
-        onStateChange: (e) => {
-          const p = e.target;
-          clearTimeout(hide);
-          if (e.data === YT.PlayerState.PLAYING) {
-            // pas tonen als het start-icoon en de titel van YouTube weer weg zijn
-            clearTimeout(show);
-            show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
-            wrap.classList.add("was-shown");
-            clearInterval(loop);
-            loop = setInterval(() => {
-              const d = p.getDuration(), t = p.getCurrentTime();
-              if (d && t > d - 0.6) p.seekTo(0, true);
-            }, 200);
-          } else if (e.data === YT.PlayerState.BUFFERING) {
-            // kort laden (bij het herhalen) mag; duurt het langer, dan terug naar de foto
-            hide = setTimeout(hidePlayer, 300);
-          } else {
-            // gepauzeerd, gestopt of niet gestart: foto tonen en opnieuw starten
-            hidePlayer();
-            if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
-            p.mute();
-            setTimeout(() => { if ([-1, YT.PlayerState.PAUSED, YT.PlayerState.CUED].includes(p.getPlayerState())) p.playVideo(); }, 400);
-          }
-        },
-      },
-    });
-  });
-  if (window.YT && window.YT.Player) return start();
-  const prev = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = () => { if (prev) prev(); start(); };
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
 })();
