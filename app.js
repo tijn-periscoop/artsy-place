@@ -200,13 +200,17 @@
     requestAnimationFrame(raf);
   }
 
-  // ---------- Paginaovergang ----------
+  // ---------- Page transitions ----------
+  // Browsers with cross-document View Transitions use the CSS transition (slide-up into a project, like thonik);
+  // other browsers keep the simple fade below.
+  const nativeVT = "PageRevealEvent" in window && window.CSS && CSS.supports("selector(:active-view-transition-type(slide))");
   requestAnimationFrame(() => document.body.classList.add("is-ready"));
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a");
     if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.protocol === "mailto:") return;
+    if (nativeVT) return;
     e.preventDefault();
     document.body.classList.add("is-leaving");
     setTimeout(() => (location.href = url.href), 350);
