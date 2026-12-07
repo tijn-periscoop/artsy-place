@@ -161,21 +161,26 @@
   if (!frames.length) return;
   const start = () => frames.forEach((f) => {
     const wrap = f.closest(".yt");
-    let timer;
+    let timer, show;
     new YT.Player(f, {
       events: {
         onReady: (e) => { e.target.mute(); e.target.playVideo(); },
         onStateChange: (e) => {
           const p = e.target;
+          clearTimeout(show);
           if (e.data === YT.PlayerState.PLAYING) {
-            setTimeout(() => wrap.classList.add("is-playing"), 1500);
+            // pas tonen als de video echt loopt: geen titel, knop of laadicoon van YouTube in beeld
+            show = setTimeout(() => wrap.classList.add("is-playing"), 1200);
             clearInterval(timer);
             timer = setInterval(() => {
               const d = p.getDuration(), t = p.getCurrentTime();
               if (d && t > d - 0.6) p.seekTo(0, true);
             }, 200);
-          } else if (e.data === YT.PlayerState.ENDED) {
-            p.seekTo(0, true);
+          } else if (e.data !== YT.PlayerState.BUFFERING) {
+            // gepauzeerd, gestopt of niet gestart: terug naar de foto (geen playknop in beeld) en opnieuw starten
+            wrap.classList.remove("is-playing");
+            if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
+            p.mute();
             p.playVideo();
           }
         },
