@@ -175,9 +175,9 @@
           const p = e.target;
           clearTimeout(hide);
           if (e.data === YT.PlayerState.PLAYING) {
-            // kort na de start tonen; de titelbalk van YouTube valt buiten het bijgesneden beeld
+            // pas tonen als het start-icoon en de titel van YouTube weer weg zijn
             clearTimeout(show);
-            show = setTimeout(() => wrap.classList.add("is-playing"), 900);
+            show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
             wrap.classList.add("was-shown");
             clearInterval(loop);
             loop = setInterval(() => {
