@@ -1,42 +1,47 @@
 # Studio Bakker
 
-Portfoliosite van Studio Bakker, gebouwd in HTML, CSS en JavaScript en gehost via GitHub Pages.
+Portfolio site of Studio Bakker, the design studio of Tijn Bakker. Built with HTML, CSS and JavaScript and hosted on GitHub Pages at tijnbakker.com.
 
-## Pagina's
+## Pages
 
-| Bestand | Pagina |
+| File | Page |
 | --- | --- |
-| `index.html` | Home: schermvullende projecten die wisselen tijdens het scrollen |
-| `work.html` | Work: raster met alle projecten |
-| `projects.html` | Index: lijst met titel, disciplines en jaar |
-| `information.html` | Information: over de studio |
-| `project.html?p=<slug>` | Projectpagina (één template voor alle projecten) |
+| `index.html` | Home: full-screen projects that change while scrolling |
+| `work.html` | Work: grid with all projects |
+| `projects.html` | Index: list with title, disciplines and year |
+| `about.html` | About: the studio |
+| `project.html?p=<slug>` | Project page (one template for all projects) |
 
-## Inhoud aanpassen
+`information.html` redirects to `/about` for old links.
 
-Alle inhoud staat in **`data.js`**:
+## Editing content
 
-- `studio`: naam, telefoon, e-mail, Instagram, over-tekst en de lijsten op Information.
-- `projects`: één blok per project met `slug`, `title`, `client`, `disciplines`, `year`, `hero`, optioneel `video`, `gallery` en `intro`.
-  - `home: true` zet het project op de homepage.
-  - De volgorde in het bestand is de volgorde op de site.
+All content lives in **`data.js`**:
 
-Eigen beelden kun je in een map `images/` zetten en verwijzen als `"images/naam.jpg"`.
+- `studio`: name, phone, email, Instagram, the about text (one string per paragraph) and the lists on About.
+- `projects`: one block per project with `slug`, `title`, `client`, `disciplines`, `year`, `hero`, optional `video` (mp4) or `youtube` (video id), `gallery` and `intro`.
+  - `home: true` puts the project on the homepage.
+  - The order in the file is the order on the site.
 
-## Effecten
+Your own images can go in an `images/` folder and be referenced as `"images/name.jpg"`.
 
-- Vloeiend scrollen met [Lenis](https://github.com/darkroomengineering/lenis)
-- Home: vaste projecten die halverwege het scherm wisselen
-- Header in `mix-blend-mode: difference`
-- Desktop: uitgeschreven menu; tablet en telefoon: schermvullend menu met gespreide links
-- Inschalen vanuit linksboven bij in beeld komen
-- Projectpagina: hoofdbeeld blijft staan, inhoud schuift er overheen
-- Fade bij paginawissel
+After changing `data.js`, `app.js` or `style.css`, raise the version number (`?v=…`) in the HTML files so browsers load the new files straight away.
 
-## Lokaal bekijken
+## Effects
 
-Open de map met een simpele webserver, bijvoorbeeld:
+- Smooth scrolling with Lenis
+- Home: fixed projects that switch halfway down the screen
+- Header in mix-blend-mode: difference
+- Desktop: full menu; tablet and phone: full-screen menu
+- Scale-in when elements come into view
+- Project page: the main image stays in place while the content slides over it
+- YouTube videos only appear once they are playing, without YouTube branding
+- Fade between pages
 
-```bash
+## Local preview
+
+Open the folder with a simple web server, for example:
+
+```
 npx serve .
 ```
