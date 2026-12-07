@@ -183,11 +183,26 @@
       )
       .join("")}</div>`;
     const slots = [...main.querySelectorAll(".home-slot")];
+    // Scroll position as small squares on the right (after KesselsKramer); click to jump to a project
+    const dots = document.createElement("nav");
+    dots.className = "home-dots";
+    dots.setAttribute("aria-label", "Projects");
+    dots.innerHTML = list.map((p) => `<button type="button" aria-label="${esc(p.title)}"></button>`).join("");
+    document.body.appendChild(dots);
+    const dotEls = [...dots.children];
+    dotEls.forEach((b, i) =>
+      b.addEventListener("click", () => {
+        const top = slots[i].getBoundingClientRect().top + window.scrollY;
+        if (window.__lenis) window.__lenis.scrollTo(top);
+        else window.scrollTo({ top, behavior: "smooth" });
+      })
+    );
     const swap = () => {
       const mid = window.innerHeight / 2;
-      slots.forEach((s) => {
+      slots.forEach((s, i) => {
         const r = s.getBoundingClientRect();
         const active = r.top <= mid && r.bottom > mid;
+        dotEls[i].classList.toggle("is-active", active);
         s.firstElementChild.classList.toggle("is-active", active);
         if (s._on !== active) { s._on = active; (active ? mediaOn : mediaOff)(mediaOf(s)); }
       });
