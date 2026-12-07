@@ -24,29 +24,34 @@
     const wrap = f.closest(".yt");
     let loop, hide;
     const hidePlayer = () => { clearTimeout(wrap._show); wrap.classList.remove("is-playing"); };
+    const onPlaying = (p) => {
+      if (wrap.dataset.off === "1") return p.pauseVideo();
+      // only show once YouTube's start icon and title are gone
+      clearTimeout(wrap._show);
+      wrap._show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
+      wrap.classList.add("was-shown");
+      clearInterval(loop);
+      loop = setInterval(() => {
+        const d = p.getDuration(), t = p.getCurrentTime();
+        if (d && t > d - 0.6) p.seekTo(0, true);
+      }, 200);
+    };
     players.set(f, new YT.Player(f, {
       events: {
         onReady: (e) => {
           const p = e.target;
           p.mute();
           if (wrap.dataset.off === "1") return p.pauseVideo();
-          // autoplay starts the video; only step in if it has not started (calling play while loading shows a YouTube icon)
+          // the video may already be playing (autoplay) before the player was connected
+          if (p.getPlayerState() === YT.PlayerState.PLAYING) return onPlaying(p);
+          // otherwise only step in if it has not started (calling play while loading shows a YouTube icon)
           setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) p.playVideo(); }, 1500);
         },
         onStateChange: (e) => {
           const p = e.target;
           clearTimeout(hide);
           if (e.data === YT.PlayerState.PLAYING) {
-            if (wrap.dataset.off === "1") return p.pauseVideo();
-            // only show once YouTube's start icon and title are gone
-            clearTimeout(wrap._show);
-            wrap._show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
-            wrap.classList.add("was-shown");
-            clearInterval(loop);
-            loop = setInterval(() => {
-              const d = p.getDuration(), t = p.getCurrentTime();
-              if (d && t > d - 0.6) p.seekTo(0, true);
-            }, 200);
+            onPlaying(p);
           } else if (e.data === YT.PlayerState.BUFFERING) {
             hide = setTimeout(hidePlayer, 300);
           } else {
