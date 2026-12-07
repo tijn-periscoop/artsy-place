@@ -30,7 +30,7 @@
       clearTimeout(wrap._show);
       const t = p.getCurrentTime ? p.getCurrentTime() : 0;
       const sinceCall = Date.now() - (wrap._playCall || 0);
-      const wait = Math.max(wrap.classList.contains("was-shown") ? 900 : (4 - t) * 1000, 2600 - sinceCall, 300);
+      const wait = Math.max(wrap.classList.contains("was-shown") ? 900 : (2.5 - t) * 1000, 2600 - sinceCall, 300);
       wrap._show = setTimeout(() => {
         if (wrap.dataset.off === "1" || p.getPlayerState() !== YT.PlayerState.PLAYING) return;
         if (Date.now() - (wrap._playCall || 0) < 2600) return showWhenClean(p);
@@ -56,7 +56,7 @@
           // the video may already be playing (autoplay) before the player was connected
           if (p.getPlayerState() === YT.PlayerState.PLAYING) return onPlaying(p);
           // otherwise only step in if it has not started (calling play while loading shows a YouTube icon)
-          setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) press(p); }, 1500);
+          setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) press(p); }, 1000);
         },
         onStateChange: (e) => {
           const p = e.target;
@@ -108,6 +108,25 @@
     }
   };
   const mediaOff = (el) => {
+
+  // Warm up YouTube right away (connections + player API) so videos start sooner
+  if (["home", "work", "project"].includes(page)) {
+    ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://i.ytimg.com"].forEach((h) => {
+      const l = document.createElement("link");
+      l.rel = "preconnect";
+      l.href = h;
+      l.crossOrigin = "";
+      document.head.appendChild(l);
+    });
+    if (!(window.YT && window.YT.Player) && !ytLoading) {
+      ytLoading = true;
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); ytWaiting.splice(0).forEach(makePlayer); };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+  }
     if (!el) return;
     if (el.tagName === "VIDEO") return el.pause();
     el.dataset.off = "1";
@@ -204,7 +223,9 @@
         const active = r.top <= mid && r.bottom > mid;
         dotEls[i].classList.toggle("is-active", active);
         s.firstElementChild.classList.toggle("is-active", active);
-        if (s._on !== active) { s._on = active; (active ? mediaOn : mediaOff)(mediaOf(s)); }
+        // also run the slots just above and below, so the next video is already playing when you get there
+        const near = r.top < window.innerHeight * 2 && r.bottom > -window.innerHeight;
+        if (s._on !== near) { s._on = near; (near ? mediaOn : mediaOff)(mediaOf(s)); }
       });
     };
     window.addEventListener("scroll", swap, { passive: true });
@@ -322,7 +343,7 @@
   if (page !== "home") {
     const els = document.querySelectorAll("video[data-src], .yt");
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? mediaOn : mediaOff)(en.target)), { rootMargin: "200px 0px" });
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? mediaOn : mediaOff)(en.target)), { rootMargin: "100% 0px" });
       els.forEach((el) => io.observe(el));
     } else els.forEach(mediaOn);
   }
