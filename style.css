@@ -251,3 +251,10 @@ body[data-page="about"] .site-footer, body[data-page="work"] .site-footer { back
 @media (hover: hover) and (pointer: fine) {
   a[href^="/project"], a[href^="/project"] * { cursor: none; }
 }
+
+/* ---------- Home: scroll position as small squares on the right (after KesselsKramer) ---------- */
+.home-dots { position: fixed; top: 50%; right: var(--pad); z-index: 40; display: flex; flex-direction: column; gap: 14px; transform: translateY(-50%); mix-blend-mode: difference; }
+.home-dots button { position: relative; width: 6px; height: 6px; padding: 0; background: rgba(255, 255, 255, 0.35); transition: background 0.25s linear; }
+.home-dots button::before { content: ""; position: absolute; inset: -6px; }
+.home-dots button:hover { background: rgba(255, 255, 255, 0.7); }
+.home-dots button.is-active { background: var(--white); }
