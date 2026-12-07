@@ -7,9 +7,19 @@
   const img = (u, w) => (w && /framerusercontent\.com\/images\//.test(u) ? `${u.split("?")[0]}?scale-down-to=${w}` : u);
   const ytSrc = (id) =>
     `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  // ---------- Flipbook (after From Form): photos cut into strips that flip separately, spiral binding in the middle ----------
+  const FLIP_ROWS = 3;
+  const flipbook = (imgs, cls = "") => {
+    const strip = (src, r) => `<span class="flip__strip" style="--r:${r}"><b style="background-image:url('${esc(src)}')"></b></span>`;
+    const page = (side, start) =>
+      `<div class="flip__page flip__page--${side}">${Array.from({ length: FLIP_ROWS }, (_, r) => strip(imgs[start % imgs.length], r)).join("")}</div>`;
+    return `<div class="flip ${cls}" data-flip="${esc(JSON.stringify(imgs))}">${page("l", 0)}${page("r", 1)}<div class="flip__spine" aria-hidden="true">${"<i></i>".repeat(14)}</div></div>`;
+  };
   // Videos and YouTube players only load while they are on screen (see "Media loading")
   const media = (p, cls = "", w = 0) =>
-    p.video
+    p.flip
+      ? flipbook(p.flip, cls)
+      : p.video
       ? `<video class="${cls}" data-src="${esc(p.video)}" poster="${esc(img(p.hero, w))}" muted loop playsinline preload="none"></video>`
       : p.youtube
       ? `<div class="yt ${cls}" style="background-image:url('${esc(img(p.hero, w))}')"><iframe data-src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div>`
@@ -318,6 +328,7 @@
           ${rest.length ? `<button class="pj-more" aria-expanded="false"><span class="pj-more__label">Read more</span><span class="pj-more__icon">+</span></button>
           <div class="pj-body">${rest.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
         </section>` : ""}
+        ${p.flip ? `<section class="pj-flipduo">${[2, 5].map((k) => `<div class="pj-flipduo__item">${flipbook(p.flip.slice(k).concat(p.flip.slice(0, k)))}</div>`).join("")}</section>` : ""}
         <section class="pj-gallery">${p.gallery
           .map((g, i) => {
             const wide = i % 3 === 0 || (i === n - 1 && i % 3 === 1);
@@ -368,6 +379,44 @@
       // touch screens: tap the box to open it
       here.addEventListener("click", () => pill.classList.toggle("is-open"));
     }
+  }
+
+  // ---------- Flipbook animation: every beat one strip flips to another photo, in steps like a GIF ----------
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".flip").forEach((fb) => {
+      let imgs;
+      try { imgs = JSON.parse(fb.dataset.flip); } catch (e) { return; }
+      if (!imgs || imgs.length < 2) return;
+      imgs.forEach((s) => { const im = new Image(); im.src = s; });
+      const strips = [...fb.querySelectorAll(".flip__strip")];
+      const state = strips.map((s, i) => (i < FLIP_ROWS ? 0 : 1));
+      let visible = true, last = -1, beat = 0;
+      if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(fb);
+      const flipTo = (i, n) => {
+        state[i] = n;
+        const s = strips[i];
+        const nb = document.createElement("b");
+        nb.style.backgroundImage = `url('${imgs[n]}')`;
+        nb.className = "is-in";
+        s.appendChild(nb);
+        setTimeout(() => { while (s.children.length > 1) s.firstElementChild.remove(); nb.classList.remove("is-in"); }, 450);
+      };
+      setInterval(() => {
+        if (!visible || document.hidden) return;
+        beat++;
+        if (beat % 9 === 0) {
+          // now and then a whole page lines up again into one complete photo
+          const side = Math.random() < 0.5 ? 0 : 1;
+          const n = Math.floor(Math.random() * imgs.length);
+          for (let r = 0; r < FLIP_ROWS; r++) setTimeout(() => flipTo(side * FLIP_ROWS + r, n), r * 110);
+          return;
+        }
+        let i;
+        do { i = Math.floor(Math.random() * strips.length); } while (i === last && strips.length > 1);
+        last = i;
+        flipTo(i, (state[i] + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length);
+      }, 560);
+    });
   }
 
   // ---------- Scale-in when coming into view ----------
