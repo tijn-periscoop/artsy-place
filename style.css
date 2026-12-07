@@ -195,3 +195,31 @@ body[data-page="work"] { background: #000; }
   .pj-body { font-size: 17px; }
   .pj-gallery { grid-template-columns: 1fr; }
 }
+
+/* ---------- About page (layout after Mouthwash Studio) ---------- */
+body[data-page="about"] { background: #000; }
+.ab { padding: 0 var(--pad); }
+.ab-name, .ab-heading, .ab-statement { font-size: clamp(28px, 3.6vw, 44px); line-height: 0.88; letter-spacing: -0.035em; font-weight: 500; }
+.ab-intro { padding: 112px 0 200px; }
+.ab-name { width: min-content; }
+.ab-statement { text-indent: 50%; text-wrap: pretty; }
+.ab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.ab-col { display: flex; flex-direction: column; }
+.ab-block { padding: 16px 0 120px; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; color: #767773; }
+.ab-block:first-child { padding-top: 0; border-top: 0; }
+.ab-block h3 { margin-bottom: 16px; font-size: 18px; font-weight: 500; color: var(--white); }
+.ab-block .ab-sub { margin-top: 12px; color: var(--white); }
+.ab-block .ab-sub:first-of-type { margin-top: 0; }
+.ab-block a { transition: color 0.2s linear; }
+.ab-block a:hover { color: var(--white); }
+.ab-approach { display: block; position: relative; padding-bottom: 160px; }
+.ab-approach .ab-heading { position: absolute; top: 16px; left: 0; }
+@media (max-width: 809px) {
+  .ab-intro { padding: 96px 0 112px; }
+  .ab-row { grid-template-columns: 1fr; }
+  .ab-heading { margin-bottom: 40px; }
+  .ab-statement { text-indent: 0; }
+  .ab-name { margin-bottom: 24px; }
+  .ab-approach .ab-heading { position: static; }
+  .ab-block { padding-bottom: 64px; }
+}
