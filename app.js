@@ -165,14 +165,19 @@
     const hidePlayer = () => { clearTimeout(show); wrap.classList.remove("is-playing"); };
     new YT.Player(f, {
       events: {
-        onReady: (e) => { e.target.mute(); e.target.playVideo(); },
+        onReady: (e) => {
+          const p = e.target;
+          p.mute();
+          // autoplay start de video zelf; alleen ingrijpen als hij na 1,5 s nog stilstaat (anders toont YouTube een icoon)
+          setTimeout(() => { if (p.getPlayerState() !== YT.PlayerState.PLAYING) p.playVideo(); }, 1500);
+        },
         onStateChange: (e) => {
           const p = e.target;
           clearTimeout(hide);
           if (e.data === YT.PlayerState.PLAYING) {
             // kort na de start tonen; de titelbalk van YouTube valt buiten het bijgesneden beeld
             clearTimeout(show);
-            show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 150 : 700);
+            show = setTimeout(() => wrap.classList.add("is-playing"), 900);
             wrap.classList.add("was-shown");
             clearInterval(loop);
             loop = setInterval(() => {
@@ -187,7 +192,7 @@
             hidePlayer();
             if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
             p.mute();
-            p.playVideo();
+            setTimeout(() => { if (p.getPlayerState() !== YT.PlayerState.PLAYING) p.playVideo(); }, 400);
           }
         },
       },
