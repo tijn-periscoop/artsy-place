@@ -11,8 +11,8 @@ const P = "https://periscoopagency.com/wp-content/uploads/";
 window.SITE = {
   studio: {
     name: "Studio Bakker",
-    phone: "+31 (0)6 00 00 00 00",
-    email: "hallo@artsyplace.nl",
+    phone: "",
+    email: "heyhey@studiobakker.com",
     instagram: "https://instagram.com",
     about: [
       "Studio Bakker is the independent design studio of Tijn Bakker, working across graphic design, art direction, creative direction and photography.",
