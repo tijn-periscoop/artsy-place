@@ -83,7 +83,11 @@
     } else {
       el.dataset.off = "0";
       const f = el.querySelector("iframe");
-      if (!f.getAttribute("src")) { f.src = f.dataset.src; ensureYT(f); }
+      if (!f.getAttribute("src")) {
+        // connect the player only once the iframe has loaded, otherwise it never starts
+        f.addEventListener("load", () => ensureYT(f), { once: true });
+        f.src = f.dataset.src;
+      }
       else { const p = players.get(f); if (p && p.playVideo) p.playVideo(); }
     }
   };
