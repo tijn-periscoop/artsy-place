@@ -25,26 +25,6 @@ window.SITE = {
 
   projects: [
     {
-      slug: "puma-suede-worn-everywhere-since-1968",
-      title: "PUMA Suede – Worn Everywhere Since 1968",
-      client: "Calico Club / × PUMA",
-      disciplines: "Film",
-      year: 2026,
-      home: true,
-      hero: "https://framerusercontent.com/images/8suPPoRLkSiNvfN0UsewENJtF4.png",
-      gallery: [
-        "https://framerusercontent.com/images/gBey68Eb6nDmavbscTpsqRJIKo.webp",
-        "https://framerusercontent.com/images/ENqeAa2eYii5Ys2zXOYxFkCmXr8.webp",
-        "https://framerusercontent.com/images/2rKXCewIyk9Wah2XzJbVzZHfM8.webp",
-        "https://framerusercontent.com/images/jUNeJD9GQmppoqW3m4PE00V44.webp",
-      ],
-      intro: [
-        "Some partnerships just make sense and this is one of them. PUMA has teamed up with one of England’s oldest and most respected tanneries: Charles F. Stead, to usher in a refined new chapter for one of its most iconic silhouettes: the Suede.",
-        "For over 130 years, Charles F. Stead has been crafting premium suede with an uncompromising dedication to quality and heritage. That legacy is felt in every inch of this elevated take on arguably PUMA’s most iconic silhouette.",
-        "Originated as a shoe for the basketball courts, evolved into a timeless classic wearable in any situation you can imagine. Nobody told the Suede where and when it was supposed to stop. Good thing nobody tried.",
-      ],
-    },
-    {
       slug: "mercado-calico",
       title: "Mercado Calico",
       client: "Calico Club / × adidas Originals",
@@ -59,22 +39,6 @@ window.SITE = {
         "Together with Calico Club /, we developed a concept inspired by South American football culture. Not just the matches themselves, but everything around them. The rituals, the gathering places, the music, the food and the shared anticipation before kick-off.",
         "Vrijstaat Eindhoven became the stage. At the centre of the experience stood a custom-built kiosk, inspired by the informal meeting spots where football fans gather before and after games. Around it, we built an environment filled with live music, authentic tacos and Mezcal.",
         "The event transformed Vrijstaat Eindhoven into a vibrant football destination where sport, culture and community came together.",
-      ],
-    },
-    {
-      slug: "new-balance-grey-days",
-      title: "New Balance Grey Days",
-      client: "Calico Club / × New Balance",
-      disciplines: "Brand Experience Design, Retail Design",
-      year: 2026,
-      home: true,
-      hero: P + "2026/06/GREYDAYS_1.jpg",
-      gallery: ["2026/06/GREYDAYS_2.jpg", "2026/06/GREYDAYS_3-1.jpg", "2026/06/GREYDAYS_4.jpg", "2026/06/GREYDAYS_5.jpg", "2026/06/nb-gd-selection.webp"].map((s) => P + s),
-      intro: [
-        "How do you celebrate a colour that has become part of a brand’s identity? For New Balance’s annual Grey Days campaign, Calico Club / and Periscoop transformed the brand’s most iconic shade into a physical retail experience.",
-        "Rather than putting the product front and centre, we focused on the values behind it. Grey Days is about more than colour. It’s about honesty, craftsmanship and timeless design, principles that have shaped New Balance for more than forty years.",
-        "Together with Calico Club /, we developed a custom-built installation using raw industrial materials such as stainless steel mesh, diamond-plate flooring and reflective metal surfaces. At the heart of the installation stood a communal table, turning the space into both an artwork and a place for conversation, connection and discovery.",
-        "By combining spatial design, material storytelling and community, Grey Days moved beyond a product launch and became an immersive expression of the brand’s identity.",
       ],
     },
     {
@@ -107,6 +71,42 @@ window.SITE = {
         "Core Essence is inspired by Antarctic ice-core drilling, where air bubbles over a million years old were found trapped within deep-frozen ice layers. This discovery forms the basis of the concept: a time capsule preserving natural elements and stories from the distant past.",
         "The result is a collection of fragrance products that reflect the purity, layering and transience of time, designed as sensory artefacts each capturing a different expression of frozen history.",
         "Three perfumes form the heart of the collection: Celestine Drift, Eonveil Frost and Abyssal Cryogem. Together, they form a triptych: fresh & icy, warm & mystical and mineral & ethereal. Completing the collection is Obsidian Veil, a passive home diffuser with a porous stone that slowly releases scent.",
+      ],
+    },
+    {
+      slug: "puma-suede-worn-everywhere-since-1968",
+      title: "PUMA Suede – Worn Everywhere Since 1968",
+      client: "Calico Club / × PUMA",
+      disciplines: "Film",
+      year: 2026,
+      home: true,
+      hero: "https://framerusercontent.com/images/8suPPoRLkSiNvfN0UsewENJtF4.png",
+      gallery: [
+        "https://framerusercontent.com/images/gBey68Eb6nDmavbscTpsqRJIKo.webp",
+        "https://framerusercontent.com/images/ENqeAa2eYii5Ys2zXOYxFkCmXr8.webp",
+        "https://framerusercontent.com/images/2rKXCewIyk9Wah2XzJbVzZHfM8.webp",
+        "https://framerusercontent.com/images/jUNeJD9GQmppoqW3m4PE00V44.webp",
+      ],
+      intro: [
+        "Some partnerships just make sense and this is one of them. PUMA has teamed up with one of England’s oldest and most respected tanneries: Charles F. Stead, to usher in a refined new chapter for one of its most iconic silhouettes: the Suede.",
+        "For over 130 years, Charles F. Stead has been crafting premium suede with an uncompromising dedication to quality and heritage. That legacy is felt in every inch of this elevated take on arguably PUMA’s most iconic silhouette.",
+        "Originated as a shoe for the basketball courts, evolved into a timeless classic wearable in any situation you can imagine. Nobody told the Suede where and when it was supposed to stop. Good thing nobody tried.",
+      ],
+    },
+    {
+      slug: "new-balance-grey-days",
+      title: "New Balance Grey Days",
+      client: "Calico Club / × New Balance",
+      disciplines: "Brand Experience Design, Retail Design",
+      year: 2026,
+      home: true,
+      hero: P + "2026/06/GREYDAYS_1.jpg",
+      gallery: ["2026/06/GREYDAYS_2.jpg", "2026/06/GREYDAYS_3-1.jpg", "2026/06/GREYDAYS_4.jpg", "2026/06/GREYDAYS_5.jpg", "2026/06/nb-gd-selection.webp"].map((s) => P + s),
+      intro: [
+        "How do you celebrate a colour that has become part of a brand’s identity? For New Balance’s annual Grey Days campaign, Calico Club / and Periscoop transformed the brand’s most iconic shade into a physical retail experience.",
+        "Rather than putting the product front and centre, we focused on the values behind it. Grey Days is about more than colour. It’s about honesty, craftsmanship and timeless design, principles that have shaped New Balance for more than forty years.",
+        "Together with Calico Club /, we developed a custom-built installation using raw industrial materials such as stainless steel mesh, diamond-plate flooring and reflective metal surfaces. At the heart of the installation stood a communal table, turning the space into both an artwork and a place for conversation, connection and discovery.",
+        "By combining spatial design, material storytelling and community, Grey Days moved beyond a product launch and became an immersive expression of the brand’s identity.",
       ],
     },
     {
