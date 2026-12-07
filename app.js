@@ -4,9 +4,13 @@
   const page = document.body.dataset.page;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
+  const ytSrc = (id) =>
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3`;
   const media = (p, cls = "") =>
     p.video
       ? `<video class="${cls}" src="${esc(p.video)}" poster="${esc(p.hero)}" autoplay muted loop playsinline></video>`
+      : p.youtube
+      ? `<div class="yt ${cls}" style="background-image:url('${esc(p.hero)}')"><iframe src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>`
       : p.hero ? `<img class="${cls}" src="${esc(p.hero)}" alt="${esc(p.title)}" loading="lazy">` : "";
 
   // ---------- Header, menu en footer ----------
