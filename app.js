@@ -159,7 +159,7 @@
   document.body.insertAdjacentHTML(
     "beforeend",
     `<footer class="site-footer">
-       <p class="t-statement" data-aos>We’d love to hear from you. Call ${esc(S.studio.phone)} or email
+       <p class="t-statement" data-aos>We’d love to hear from you. Email
        <a class="u-link" href="mailto:${esc(S.studio.email)}">${esc(S.studio.email)}</a>.</p>
        <div class="site-footer__row"><a href="${esc(S.studio.instagram)}" target="_blank" rel="noopener">Instagram</a>
        <span class="t-grey">© ${new Date().getFullYear()} ${esc(S.studio.name)}</span></div>
