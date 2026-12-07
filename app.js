@@ -3,7 +3,7 @@
   const S = window.SITE;
   const page = document.body.dataset.page;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+  const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
   const media = (p, cls = "") =>
     p.video
       ? `<video class="${cls}" src="${esc(p.video)}" poster="${esc(p.hero)}" autoplay muted loop playsinline></video>`
@@ -11,13 +11,13 @@
 
   // ---------- Header, menu en footer ----------
   const links = [
-    ["Work", "work.html", "work"],
-    ["Index", "projects.html", "index"],
-    ["Information", "information.html", "information"],
+    ["Work", "/work", "work"],
+    ["Index", "/projects", "index"],
+    ["Information", "/information", "information"],
     ["Contact", `mailto:${S.studio.email}`, "contact"],
   ];
   const navLinks = links.map(([l, h, k]) => `<a href="${h}"${k === page ? ' class="is-current" aria-current="page"' : ""}>${l}</a>`).join("");
-  const logo = `<a class="logo" href="index.html" aria-label="${esc(S.studio.name)} home">Studio<br>Bakker</a>`;
+  const logo = `<a class="logo" href="/" aria-label="${esc(S.studio.name)} home">Studio<br>Bakker</a>`;
 
   document.body.insertAdjacentHTML(
     "afterbegin",
