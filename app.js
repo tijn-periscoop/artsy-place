@@ -348,6 +348,28 @@
     } else els.forEach(mediaOn);
   }
 
+  // ---------- Koto-style menu: logo + links on the left, collapses into a small box when scrolling ----------
+  {
+    const hdr = document.querySelector(".site-header");
+    const lg = hdr && hdr.querySelector(".logo");
+    const nv = hdr && hdr.querySelector(".nav");
+    if (lg && nv) {
+      const pill = document.createElement("div");
+      pill.className = "hdr-pill";
+      const names = { home: "Home", work: "Work", index: "Index", about: "About", project: "Project" };
+      const here = document.createElement("span");
+      here.className = "nav__here";
+      here.textContent = names[page] || "Menu";
+      pill.append(lg, nv, here);
+      hdr.after(pill);
+      const upd = () => pill.classList.toggle("is-collapsed", window.scrollY > 60);
+      window.addEventListener("scroll", upd, { passive: true });
+      upd();
+      // touch screens: tap the box to open it
+      here.addEventListener("click", () => pill.classList.toggle("is-open"));
+    }
+  }
+
   // ---------- Scale-in when coming into view ----------
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))),
