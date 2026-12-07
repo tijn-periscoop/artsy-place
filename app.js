@@ -28,7 +28,12 @@
       if (wrap.dataset.off === "1") return p.pauseVideo();
       // only show once YouTube's start icon and title are gone
       clearTimeout(wrap._show);
-      wrap._show = setTimeout(() => wrap.classList.add("is-playing"), wrap.classList.contains("was-shown") ? 900 : 2300);
+      // first time: wait until the video has played 3 s (YouTube shows its title and icons at the start)
+      const t = p.getCurrentTime ? p.getCurrentTime() : 0;
+      const wait = wrap.classList.contains("was-shown") ? 900 : Math.max(900, (3 - t) * 1000);
+      wrap._show = setTimeout(() => {
+        if (wrap.dataset.off !== "1" && p.getPlayerState() === YT.PlayerState.PLAYING) wrap.classList.add("is-playing");
+      }, wait);
       wrap.classList.add("was-shown");
       clearInterval(loop);
       loop = setInterval(() => {
