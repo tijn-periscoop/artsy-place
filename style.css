@@ -243,3 +243,11 @@ body[data-page="about"] .site-footer, body[data-page="work"] .site-footer { back
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- Custom cursor (after Koto): "View case" on project links ---------- */
+.cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; will-change: transform; }
+.cursor span { display: block; padding: 9px 12px 8px; border-radius: 2px; background: var(--white); color: var(--black); font-family: var(--mono); font-size: 12px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(0.6); transition: opacity 0.2s linear, transform 0.35s var(--ease-hard); }
+.cursor.is-on span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  a[href^="/project"], a[href^="/project"] * { cursor: none; }
+}
