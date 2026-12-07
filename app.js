@@ -114,10 +114,10 @@
 
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<header class="site-header">${logo}<nav class="nav" aria-label="Main menu">${navLinks}</nav>
+    `<header class="site-header">${logo}<nav class="nav" aria-label="Main menu">${navLinks}</nav><span class="clock" title="Local time in Amsterdam" aria-label="Local time in Amsterdam"></span>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
      <div class="menu" aria-hidden="true">
-       <div class="menu__top">${logo}<button class="menu__close" aria-label="Close menu"><span></span><span></span></button></div>
+       <div class="menu__top">${logo}<span class="clock" title="Local time in Amsterdam" aria-label="Local time in Amsterdam"></span><button class="menu__close" aria-label="Close menu"><span></span><span></span></button></div>
        <nav class="menu__links t-menu">${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</nav>
      </div>`
   );
@@ -130,6 +130,17 @@
        <span class="t-grey">© ${new Date().getFullYear()} ${esc(S.studio.name)}</span></div>
      </footer>`
   );
+
+  // ---------- Clock: local time in Amsterdam (switches between UTC+1 and UTC+2 by itself) ----------
+  const clockFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "shortOffset" });
+  const tick = () => {
+    const parts = clockFmt.formatToParts(new Date());
+    const part = (t) => (parts.find((x) => x.type === t) || {}).value || "";
+    const zone = part("timeZoneName").replace("GMT", "UTC") || "CET";
+    document.querySelectorAll(".clock").forEach((c) => (c.textContent = `${part("hour")}:${part("minute")} ${zone}`));
+  };
+  tick();
+  setInterval(tick, 10000);
 
   const menu = document.querySelector(".menu");
   const burger = document.querySelector(".burger");
