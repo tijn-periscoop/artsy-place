@@ -1,6 +1,6 @@
-# Artsy Place
+# Studio Bakker
 
-Portfoliosite van Artsy Place, gebouwd in HTML, CSS en JavaScript en gehost via GitHub Pages.
+Portfoliosite van Studio Bakker, gebouwd in HTML, CSS en JavaScript en gehost via GitHub Pages.
 
 ## Pagina's
 
