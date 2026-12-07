@@ -40,7 +40,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0 var(--pad); mix-blend-mode: difference; color: var(--white);
 }
 .logo { font-weight: 700; font-size: 17px; line-height: 0.92; letter-spacing: -0.01em; text-transform: uppercase; }
-.nav { width: 50%; display: flex; justify-content: space-between; }
+.nav { width: calc(50% - 136px); margin-left: auto; display: flex; justify-content: space-between; }
+/* Clock (after Koto): small monospace time, right in the header */
+.clock { flex: none; width: 96px; margin-left: 40px; text-align: right; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu__top .clock { margin-left: auto; margin-right: 24px; }
 .nav a { font-size: 20px; line-height: 1.2; color: var(--grey); transition: color 0.2s linear; }
 .nav a:hover, .nav a.is-current { color: var(--white); }
 .home .nav a { color: var(--white); }
@@ -135,6 +138,7 @@ body[data-page="work"] { background: #000; }
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
   .nav { display: none; }
+  .site-header .clock { margin-left: auto; margin-right: 24px; }
   .burger { display: flex; }
   .work-grid { grid-template-columns: repeat(3, 1fr); gap: 64px 16px; }
   .t-large { font-size: 22px; }
