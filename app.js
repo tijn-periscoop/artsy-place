@@ -17,7 +17,7 @@
   const links = [
     ["Work", "/work", "work"],
     ["Index", "/projects", "index"],
-    ["Information", "/information", "information"],
+    ["About", "/about", "about"],
     ["Contact", `mailto:${S.studio.email}`, "contact"],
   ];
   const navLinks = links.map(([l, h, k]) => `<a href="${h}"${k === page ? ' class="is-current" aria-current="page"' : ""}>${l}</a>`).join("");
@@ -25,18 +25,18 @@
 
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<header class="site-header">${logo}<nav class="nav" aria-label="Hoofdmenu">${navLinks}</nav>
-      <button class="burger" aria-label="Menu openen" aria-expanded="false"><span></span><span></span><span></span></button></header>
+    `<header class="site-header">${logo}<nav class="nav" aria-label="Main menu">${navLinks}</nav>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
      <div class="menu" aria-hidden="true">
-       <div class="menu__top">${logo}<button class="menu__close" aria-label="Menu sluiten"><span></span><span></span></button></div>
+       <div class="menu__top">${logo}<button class="menu__close" aria-label="Close menu"><span></span><span></span></button></div>
        <nav class="menu__links t-menu">${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</nav>
      </div>`
   );
   document.body.insertAdjacentHTML(
     "beforeend",
     `<footer class="site-footer">
-       <p class="t-statement" data-aos>We ontmoeten graag nieuwe mensen. Bel ons op ${esc(S.studio.phone)}, mail naar
-       <a class="u-link" href="mailto:${esc(S.studio.email)}">${esc(S.studio.email)}</a> of kom langs in de studio.</p>
+       <p class="t-statement" data-aos>We’d love to hear from you. Call ${esc(S.studio.phone)} or email
+       <a class="u-link" href="mailto:${esc(S.studio.email)}">${esc(S.studio.email)}</a>.</p>
        <div class="site-footer__row"><a href="${esc(S.studio.instagram)}" target="_blank" rel="noopener">Instagram</a>
        <span class="t-grey">© ${new Date().getFullYear()} ${esc(S.studio.name)}</span></div>
      </footer>`
@@ -99,8 +99,8 @@
       .join("")}</div>`;
   }
 
-  if (page === "information") {
-    main.innerHTML = `<div class="page"><p class="t-statement" data-aos>${esc(S.studio.about)}</p>
+  if (page === "about" || page === "information") {
+    main.innerHTML = `<div class="page">${[].concat(S.studio.about).map((t) => `<p class="t-statement" data-aos>${esc(t)}</p>`).join("")}
       <div class="info-lists" data-aos>${S.studio.lists
         .map((l) => `<div class="t-grey"><p>${esc(l.title)}:</p>${l.items.map((i) => `<p>${esc(i)}</p>`).join("")}</div>`)
         .join("")}</div></div>`;
@@ -116,13 +116,13 @@
       <div class="project-hero">${media(p)}</div>
       <div class="curtain">
         <section class="project-title"><h1 class="t-title" data-aos>${esc(p.title)}</h1></section>
-        <section class="project-meta"><p data-aos>Onze diensten</p>
-          <div data-aos><p>Klant: ${esc(p.client)}</p><p>Discipline: ${esc(p.disciplines)}</p><p>Jaar: ${p.year}</p></div></section>
+        <section class="project-meta"><p data-aos>Services</p>
+          <div data-aos><p>Client: ${esc(p.client)}</p><p>Discipline: ${esc(p.disciplines)}</p><p>Year: ${p.year}</p></div></section>
         <section class="project-intro t-large" data-aos>${p.intro.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
         <section class="project-gallery">${p.gallery
           .map((g) => `<figure data-aos><img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy"></figure>`)
           .join("")}</section>
-        <section class="project-next"><p class="t-grey">Volgend project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
+        <section class="project-next"><p class="t-grey">Next project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
       </div>`;
   }
 
