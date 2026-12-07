@@ -87,11 +87,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Work ---------- */
 .page { padding: 96px var(--pad) 0; }
-.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 20px; }
+/* Work in de stijl van Studio Dumbar: zwart, twee kolommen, staande beelden */
+body[data-page="work"] { background: #000; }
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 80px 20px; padding-top: 40px; }
 .card { display: block; }
-.card__media { position: relative; aspect-ratio: 1.6; overflow: hidden; background: #282828; }
+.card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
 .card__media img, .card__media video { position: absolute; inset: 0; }
-.card__title { padding-top: 12px; color: var(--grey); transition: color 0.2s linear; }
+.card__title { padding-top: 16px; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; color: #868686; transition: color 0.2s linear; }
+.work-grid [data-aos] { transform-origin: 50% 0; }
 .card:hover .card__title { color: var(--white); }
 
 /* ---------- Index ---------- */
@@ -109,7 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* YouTube-video als achtergrond (schermvullend, zonder bediening) */
 .yt { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #111 center / cover no-repeat; }
-.yt iframe { position: absolute; top: 50%; left: 50%; height: max(100cqh, 75cqw); width: calc(max(100cqh, 75cqw) * 16 / 9); transform: translate(-50%, -50%) scale(1.04); border: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
+.yt iframe { position: absolute; top: 50%; left: 50%; height: max(100cqh, 75cqw); width: calc(max(100cqh, 75cqw) * 16 / 9); transform: translate(-50%, -50%) scale(1.18); border: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
 .yt.is-playing iframe { opacity: 1; }
 .curtain { position: relative; z-index: 1; background: var(--bg); }
 .project-title { padding: 120px var(--pad) 72px; }
@@ -142,6 +145,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Telefoon ---------- */
 @media (max-width: 809px) {
   .work-grid, .project-gallery { grid-template-columns: 1fr; }
+  .work-grid { gap: 48px; padding-top: 16px; }
+  .card__title { font-size: 16px; padding-top: 12px; }
   .t-large { font-size: 19px; }
   .t-title { font-size: 32px; }
   .t-statement { font-size: 23px; }
