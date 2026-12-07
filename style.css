@@ -258,3 +258,19 @@ body[data-page="about"] .site-footer, body[data-page="work"] .site-footer { back
 .home-dots button::before { content: ""; position: absolute; inset: -6px; }
 .home-dots button:hover { background: rgba(255, 255, 255, 0.7); }
 .home-dots button.is-active { background: var(--white); }
+
+/* ---------- Typography (after From Form): bold, wide, uppercase display type + monospace text ----------
+   Archivo and IBM Plex Mono stand in for GT Pressura Bold / GT Pressura Mono (paid fonts by Grilli Type). */
+:root {
+  --font: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+body { font-family: var(--font); }
+.logo, .nav a, .t-title, .t-menu, .t-statement, .t-large, .pj-title, .pj-statement, .ab-name, .ab-heading, .ab-statement, .home-project__title, .pj-more, .ab-block h3 {
+  font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.nav a { font-size: 14px; letter-spacing: 0.12em; }
+.pj-title, .pj-statement, .ab-name, .ab-heading, .ab-statement, .t-statement, .t-title, .t-menu { letter-spacing: 0.03em; line-height: 0.95; }
+.card__title { font-family: var(--font); font-size: 16px; letter-spacing: 0; }
+.pj-meta, .pj-body, .ab-block, .index-row, .site-footer__row, .cursor span, .clock { font-family: var(--font); }
