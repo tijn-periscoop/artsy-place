@@ -106,6 +106,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Project ---------- */
 .project-hero { position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 0; background: var(--black); }
 .project-hero img, .project-hero video { position: absolute; inset: 0; }
+
+/* YouTube-video als achtergrond (schermvullend, zonder bediening) */
+.yt { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #111 center / cover no-repeat; }
+.yt iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; pointer-events: none; }
 .curtain { position: relative; z-index: 1; background: var(--bg); }
 .project-title { padding: 120px var(--pad) 72px; }
 .project-meta { display: flex; gap: 20px; padding: 0 var(--pad) 120px; }
