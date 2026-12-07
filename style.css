@@ -315,3 +315,6 @@ body { font-family: var(--font); }
 @media (max-width: 899px) {
   .hdr-pill .nav, .hdr-pill.is-collapsed .nav__here { display: none; }
 }
+
+/* collapsed menu: no box behind it, stays readable via difference blending */
+.hdr-pill, .hdr-pill.is-collapsed { mix-blend-mode: difference; background: transparent; }
