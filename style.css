@@ -93,7 +93,7 @@ body[data-page="work"] { background: #000; }
 .card { display: block; }
 .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
 .card__media img, .card__media video { position: absolute; inset: 0; }
-.card__title { padding-top: 16px; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; color: #868686; transition: color 0.2s linear; }
+.card__title { padding-top: 16px; font-size: 19px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: #868686; transition: color 0.2s linear; }
 .work-grid [data-aos] { transform-origin: 50% 0; }
 .card:hover .card__title { color: var(--white); }
 
