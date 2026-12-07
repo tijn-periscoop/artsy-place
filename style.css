@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page { padding: 96px var(--pad) 0; }
 /* Work in de stijl van Studio Dumbar: zwart, twee kolommen, staande beelden */
 body[data-page="work"] { background: #000; }
-.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 80px 20px; padding-top: 40px; }
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 80px 20px; padding-top: 40px; }
 .card { display: block; }
 .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
 .card__media img, .card__media video { position: absolute; inset: 0; }
