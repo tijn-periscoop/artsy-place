@@ -112,19 +112,52 @@
     const p = S.projects[idx];
     const next = S.projects[(idx + 1) % S.projects.length];
     document.title = `${p.title} – ${S.studio.name}`;
+
+    // The first sentence of the intro becomes the large statement, the rest sits behind "Read more"
+    const intro = p.intro || [];
+    const first = intro[0] || "";
+    const m = first.match(/^.+?[.!?](?=\s|$)/);
+    const statement = m ? m[0] : first;
+    const rest = [first.slice(statement.length).trim(), ...intro.slice(1)].filter(Boolean);
+    const roles = String(p.disciplines || "").split(/,\s*/).filter(Boolean);
+    const n = p.gallery.length;
+
     main.innerHTML = `
-      <div class="project-hero">${media(p)}</div>
-      <div class="curtain">
-        <section class="project-title"><h1 class="t-title" data-aos>${esc(p.title)}</h1></section>
-        <section class="project-meta"><p data-aos>Services</p>
-          <div data-aos><p>Client: ${esc(p.client)}</p><p>Discipline: ${esc(p.disciplines)}</p><p>Year: ${p.year}</p></div></section>
-        <section class="project-intro t-large" data-aos>${p.intro.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
-        <section class="project-gallery">${p.gallery
-          .map((g) => `<figure data-aos><img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy"></figure>`)
+      <div class="pj">
+        <header class="pj-head">
+          <h1 class="pj-title" data-aos>${esc(p.title)}${p.tagline ? `,<br>${esc(p.tagline)}` : ""}</h1>
+          <dl class="pj-meta" data-aos>
+            <div><dt>Client:</dt><dd>${esc(p.client)}</dd></div>
+            <div><dt>Year:</dt><dd>${p.year}</dd></div>
+            <div><dt>Role:</dt><dd>${roles.map((r) => `<span>${esc(r)}</span>`).join("")}</dd></div>
+          </dl>
+        </header>
+        <div class="pj-hero">${media(p)}</div>
+        ${statement ? `<section class="pj-intro">
+          <p class="pj-statement" data-aos>${esc(statement)}</p>
+          ${rest.length ? `<button class="pj-more" aria-expanded="false"><span class="pj-more__label">Read more</span><span class="pj-more__icon">+</span></button>
+          <div class="pj-body">${rest.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+        </section>` : ""}
+        <section class="pj-gallery">${p.gallery
+          .map((g, i) => {
+            const wide = i % 3 === 0 || (i === n - 1 && i % 3 === 1);
+            return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy"></figure>`;
+          })
           .join("")}</section>
         <section class="project-next"><p class="t-grey">Next project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
       </div>`;
+
+    const more = main.querySelector(".pj-more");
+    if (more) {
+      more.addEventListener("click", () => {
+        const open = more.getAttribute("aria-expanded") !== "true";
+        more.setAttribute("aria-expanded", String(open));
+        more.querySelector(".pj-more__label").textContent = open ? "Read less" : "Read more";
+        main.querySelector(".pj-body").classList.toggle("is-open", open);
+      });
+    }
   }
+
 
   // ---------- Inschalen bij in beeld komen ----------
   const io = new IntersectionObserver(
