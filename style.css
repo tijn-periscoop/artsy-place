@@ -284,3 +284,9 @@ body { font-family: var(--font); }
 
 /* Logo in the same type style as the menu: one line, bold, uppercase, wide spacing */
 .logo { font-size: 14px; line-height: 1; letter-spacing: 0.12em; white-space: nowrap; }
+
+/* Menu and homepage project titles in the small mono type (same as the clock) */
+.nav a, .menu__links, .menu__links a, .home-project__title {
+  font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.menu__links a { padding: 8px 0; }
