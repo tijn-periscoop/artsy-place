@@ -290,3 +290,28 @@ body { font-family: var(--font); }
   font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase;
 }
 .menu__links a { padding: 8px 0; }
+
+
+/* ---------- Koto-style menu: logo + links left, collapses into a small box on scroll ---------- */
+.site-header { justify-content: flex-end; }
+.site-header .clock { margin-left: auto; }
+.hdr-pill { position: fixed; z-index: 51; top: calc(var(--header-h) / 2); left: calc(var(--pad) - 14px); transform: translateY(-50%); display: flex; align-items: center; padding: 10px 14px; border-radius: 4px; color: var(--white); background: rgba(17, 17, 17, 0); mix-blend-mode: difference; transition: background-color 0.35s ease; }
+.hdr-pill .nav { width: auto; margin: 0 0 0 36px; display: flex; justify-content: flex-start; gap: 22px; transition: margin 0.45s cubic-bezier(0.6, 0, 0.1, 1), gap 0.45s cubic-bezier(0.6, 0, 0.1, 1); }
+.hdr-pill .nav a { white-space: nowrap; max-width: 140px; overflow: hidden; transition: max-width 0.45s cubic-bezier(0.6, 0, 0.1, 1), opacity 0.3s linear, color 0.2s linear; }
+.nav__here { display: none; margin-left: 22px; font-family: var(--mono); font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.nav__here::after { content: ""; display: inline-block; width: 3px; height: 3px; margin-left: 28px; vertical-align: middle; background: currentColor; }
+.hdr-pill.is-collapsed { mix-blend-mode: normal; background: rgba(17, 17, 17, 1); }
+.hdr-pill.is-collapsed .nav__here { display: inline-block; }
+.hdr-pill.is-collapsed .nav { margin-left: 0; gap: 0; }
+.hdr-pill.is-collapsed .nav a { max-width: 0; opacity: 0; color: var(--grey); }
+.hdr-pill.is-collapsed .nav a:hover, .hdr-pill.is-collapsed .nav a.is-current { color: var(--white); }
+.hdr-pill.is-collapsed:hover .nav__here, .hdr-pill.is-collapsed.is-open .nav__here { display: none; }
+.hdr-pill.is-collapsed:hover .nav, .hdr-pill.is-collapsed.is-open .nav { margin-left: 36px; gap: 22px; }
+.hdr-pill.is-collapsed:hover .nav a, .hdr-pill.is-collapsed.is-open .nav a { max-width: 140px; opacity: 1; }
+@media (min-width: 900px) {
+  .site-header .burger { display: none; }
+  .site-header .clock { margin-right: 0; }
+}
+@media (max-width: 899px) {
+  .hdr-pill .nav, .hdr-pill.is-collapsed .nav__here { display: none; }
+}
