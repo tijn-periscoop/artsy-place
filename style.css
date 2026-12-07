@@ -109,7 +109,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* YouTube-video als achtergrond (schermvullend, zonder bediening) */
 .yt { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #111 center / cover no-repeat; }
-.yt iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; pointer-events: none; }
+.yt iframe { position: absolute; top: 50%; left: 50%; height: max(100cqh, 75cqw); width: calc(max(100cqh, 75cqw) * 16 / 9); transform: translate(-50%, -50%) scale(1.04); border: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
+.yt.is-playing iframe { opacity: 1; }
 .curtain { position: relative; z-index: 1; background: var(--bg); }
 .project-title { padding: 120px var(--pad) 72px; }
 .project-meta { display: flex; gap: 20px; padding: 0 var(--pad) 120px; }
