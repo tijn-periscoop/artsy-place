@@ -24,17 +24,23 @@
     const wrap = f.closest(".yt");
     let loop, hide;
     const hidePlayer = () => { clearTimeout(wrap._show); wrap.classList.remove("is-playing"); };
+    // Show the video only when YouTube's own overlays are gone: at least 4 s into the video
+    // and 2.6 s after the site itself last pressed play (YouTube shows icons right after that)
+    const showWhenClean = (p) => {
+      clearTimeout(wrap._show);
+      const t = p.getCurrentTime ? p.getCurrentTime() : 0;
+      const sinceCall = Date.now() - (wrap._playCall || 0);
+      const wait = Math.max(wrap.classList.contains("was-shown") ? 900 : (4 - t) * 1000, 2600 - sinceCall, 300);
+      wrap._show = setTimeout(() => {
+        if (wrap.dataset.off === "1" || p.getPlayerState() !== YT.PlayerState.PLAYING) return;
+        if (Date.now() - (wrap._playCall || 0) < 2600) return showWhenClean(p);
+        wrap.classList.add("is-playing", "was-shown");
+      }, wait);
+    };
+    const press = (p) => { wrap._playCall = Date.now(); p.playVideo(); };
     const onPlaying = (p) => {
       if (wrap.dataset.off === "1") return p.pauseVideo();
-      // only show once YouTube's start icon and title are gone
-      clearTimeout(wrap._show);
-      // first time: wait until the video has played 3 s (YouTube shows its title and icons at the start)
-      const t = p.getCurrentTime ? p.getCurrentTime() : 0;
-      const wait = wrap.classList.contains("was-shown") ? 900 : Math.max(900, (3 - t) * 1000);
-      wrap._show = setTimeout(() => {
-        if (wrap.dataset.off !== "1" && p.getPlayerState() === YT.PlayerState.PLAYING) wrap.classList.add("is-playing");
-      }, wait);
-      wrap.classList.add("was-shown");
+      showWhenClean(p);
       clearInterval(loop);
       loop = setInterval(() => {
         const d = p.getDuration(), t = p.getCurrentTime();
@@ -50,7 +56,7 @@
           // the video may already be playing (autoplay) before the player was connected
           if (p.getPlayerState() === YT.PlayerState.PLAYING) return onPlaying(p);
           // otherwise only step in if it has not started (calling play while loading shows a YouTube icon)
-          setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) p.playVideo(); }, 1500);
+          setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) press(p); }, 1500);
         },
         onStateChange: (e) => {
           const p = e.target;
@@ -66,7 +72,7 @@
             if (wrap.dataset.off === "1") return;
             if (e.data === YT.PlayerState.ENDED) p.seekTo(0, true);
             p.mute();
-            setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) p.playVideo(); }, 400);
+            setTimeout(() => { if (wrap.dataset.off !== "1" && canPlay(p)) press(p); }, 400);
           }
         },
       },
@@ -98,7 +104,7 @@
         f.addEventListener("load", () => ensureYT(f), { once: true });
         f.src = f.dataset.src;
       }
-      else { const p = players.get(f); if (p && p.playVideo) p.playVideo(); }
+      else { const p = players.get(f); if (p && p.playVideo) { el._playCall = Date.now(); p.playVideo(); } }
     }
   };
   const mediaOff = (el) => {
