@@ -5,12 +5,12 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
   const ytSrc = (id) =>
-    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3`;
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   const media = (p, cls = "") =>
     p.video
       ? `<video class="${cls}" src="${esc(p.video)}" poster="${esc(p.hero)}" autoplay muted loop playsinline></video>`
       : p.youtube
-      ? `<div class="yt ${cls}" style="background-image:url('${esc(p.hero)}')"><iframe src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>`
+      ? `<div class="yt ${cls}" style="background-image:url('${esc(p.hero)}')"><iframe src="${ytSrc(p.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div>`
       : p.hero ? `<img class="${cls}" src="${esc(p.hero)}" alt="${esc(p.title)}" loading="lazy">` : "";
 
   // ---------- Header, menu en footer ----------
@@ -153,4 +153,39 @@
     setTimeout(() => (location.href = url.href), 350);
   });
   window.addEventListener("pageshow", (e) => e.persisted && document.body.classList.remove("is-leaving"));
+})();
+
+// ---------- YouTube-video's: pas tonen als ze spelen en zelf herhalen (geen YouTube-titel of eindscherm) ----------
+(function () {
+  const frames = document.querySelectorAll(".yt iframe");
+  if (!frames.length) return;
+  const start = () => frames.forEach((f) => {
+    const wrap = f.closest(".yt");
+    let timer;
+    new YT.Player(f, {
+      events: {
+        onReady: (e) => { e.target.mute(); e.target.playVideo(); },
+        onStateChange: (e) => {
+          const p = e.target;
+          if (e.data === YT.PlayerState.PLAYING) {
+            setTimeout(() => wrap.classList.add("is-playing"), 1500);
+            clearInterval(timer);
+            timer = setInterval(() => {
+              const d = p.getDuration(), t = p.getCurrentTime();
+              if (d && t > d - 0.6) p.seekTo(0, true);
+            }, 200);
+          } else if (e.data === YT.PlayerState.ENDED) {
+            p.seekTo(0, true);
+            p.playVideo();
+          }
+        },
+      },
+    });
+  });
+  if (window.YT && window.YT.Player) return start();
+  const prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => { if (prev) prev(); start(); };
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
 })();
