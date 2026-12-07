@@ -403,7 +403,9 @@
       if (!cur.classList.contains("is-on")) { cx = e.clientX; cy = e.clientY; }
       x = e.clientX;
       y = e.clientY;
-      cur.classList.toggle("is-on", !!(e.target.closest && e.target.closest('a[href^="/project"]')));
+      // never show the label in or near the menu
+      const inMenu = e.clientY < 90 || (e.target.closest && e.target.closest(".site-header, .hdr-pill, .menu, .home-dots"));
+      cur.classList.toggle("is-on", !inMenu && !!(e.target.closest && e.target.closest('a[href^="/project"]')));
       if (!raf) raf = requestAnimationFrame(follow);
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
