@@ -321,6 +321,30 @@
     requestAnimationFrame(raf);
   }
 
+  // ---------- Custom cursor (after Koto): "View case" label on links to a project ----------
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const cur = document.createElement("div");
+    cur.className = "cursor";
+    cur.setAttribute("aria-hidden", "true");
+    cur.innerHTML = "<span>View case</span>";
+    document.body.appendChild(cur);
+    let x = -100, y = -100, cx = -100, cy = -100, raf = 0;
+    const follow = () => {
+      cx += (x - cx) * 0.3;
+      cy += (y - cy) * 0.3;
+      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.2 ? requestAnimationFrame(follow) : 0;
+    };
+    document.addEventListener("mousemove", (e) => {
+      if (!cur.classList.contains("is-on")) { cx = e.clientX; cy = e.clientY; }
+      x = e.clientX;
+      y = e.clientY;
+      cur.classList.toggle("is-on", !!(e.target.closest && e.target.closest('a[href^="/project"]')));
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
+  }
+
   // ---------- Page transitions ----------
   // Browsers with cross-document View Transitions use the CSS transition (slide-up into a project, like thonik);
   // other browsers keep the simple fade below.
