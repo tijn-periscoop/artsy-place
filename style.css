@@ -198,6 +198,7 @@ body[data-page="work"] { background: #000; }
 
 /* ---------- About page (layout after Mouthwash Studio) ---------- */
 body[data-page="about"] { background: #000; }
+body[data-page="about"] .site-footer, body[data-page="work"] .site-footer { background: #000; }
 .ab { padding: 0 var(--pad); }
 .ab-name, .ab-heading, .ab-statement { font-size: clamp(28px, 3.6vw, 44px); line-height: 0.88; letter-spacing: -0.035em; font-weight: 500; }
 .ab-intro { padding: 112px 0 200px; }
