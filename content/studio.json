@@ -1,0 +1,43 @@
+{
+  "name": "Studio Bakker",
+  "email": "heyhey@studiobakker.com",
+  "instagram": "https://instagram.com",
+  "about": [
+    "Studio Bakker is the independent design studio of Tijn Bakker, working across graphic design, art direction, creative direction and photography.",
+    "The studio helps brands find their visual voice and tell their story with conviction, from the first idea to the final image. Every project starts with the culture around a brand: who it speaks to, where it comes from and what makes it real.",
+    "That insight becomes campaigns, identities, films and imagery that feel considered and true to the brand. Studio Bakker has worked for adidas Originals, New Balance, PUMA, Clarks Originals and Alpha Industries, and values long-term collaborations built on trust."
+  ],
+  "lists": [
+    {
+      "title": "Selected clients",
+      "items": [
+        "adidas Originals",
+        "New Balance",
+        "PUMA",
+        "Clarks Originals",
+        "Alpha Industries",
+        "Jack Daniel’s",
+        "Marc O’Polo",
+        "Calico Club /"
+      ]
+    },
+    {
+      "title": "Services",
+      "items": [
+        "Creative direction",
+        "Art direction",
+        "Graphic design",
+        "Photography",
+        "Campaign & film",
+        "Packaging & product design",
+        "Event & stand design"
+      ]
+    },
+    {
+      "title": "Studio",
+      "items": [
+        "Tijn Bakker – founder, designer & creative director"
+      ]
+    }
+  ]
+}
