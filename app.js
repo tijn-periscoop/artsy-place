@@ -6,7 +6,7 @@
     const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     const [studio, projects] = await Promise.all([get("/content/studio.json"), get("/content/projects.json")]);
     S.studio = studio || {};
-    S.projects = projects || [];
+    S.projects = Array.isArray(projects) ? projects : (projects && projects.projects) || [];
   } catch (e) {
     if (window.SITE) Object.assign(S, window.SITE);
   }
