@@ -443,3 +443,12 @@ html:has(.home-stage) { scroll-behavior: auto; }
 }
 .ab-statement, .pj-statement { line-height: 0.96; }
 .ab-name { width: auto; white-space: nowrap; }
+
+/* ---------- Project page: next three projects as Work cards + link to all projects ---------- */
+.project-next__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.project-next__label, .project-next__all { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
+.project-next__label { color: var(--grey); }
+.project-next .project-next__all { margin-top: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.project-next .project-next__all:hover { color: var(--white); opacity: 0.6; }
+.project-next .work-grid { padding-top: 24px; }
+.project-next .card { display: block; margin-top: 0; }
