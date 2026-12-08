@@ -567,9 +567,9 @@
       "client": "Club Hacienda",
       "year": 2026,
       "disciplines": "Graphic Design",
-      "home": false,
+      "home": true,
       "hero": "/img/uploads/LUCA_ALLDAY_KAZERNE_FBBANNER.jpg",
-      "heroPage": "/img/uploads/LUCA_ALLDAY_KAZERNE_FBBANNER-1.jpg",
+      "heroPage": "/img/uploads/LUCA_ALLDAY_KAZERNE_SOCIAL_1350x1080.jpg",
       "gallery": [
         {
           "image": "/img/uploads/LUCA_ALLDAY4-1.jpg",
