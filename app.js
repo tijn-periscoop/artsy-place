@@ -13,7 +13,13 @@
   // tidy up what comes out of the CMS: empty fields, full YouTube links, split photos
   const ytId = (v) => { const s = String(v || "").trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : s; };
   S.projects = (S.projects || []).filter((p) => p && p.title && p.slug);
+  // uploads are saved as img/uploads/... ; older projects keep their photos in hidden "...Link" fields
+  const abs = (u) => (u && !/^(https?:)?\//.test(u) ? "/" + u : u);
   S.projects.forEach((p) => {
+    p.hero = abs(p.hero || p.heroLink);
+    p.heroPage = abs(p.heroPage || p.heroPageLink);
+    p.flip = (p.flip && p.flip.length ? p.flip : p.flipLinks || []).map(abs);
+    p.gallery = (p.gallery || []).map((g) => (g && typeof g === "object" && !g.crop ? { ...g, image: abs(g.image || g.link) } : g));
     if (p.youtube) p.youtube = ytId(p.youtube);
     ["tagline", "heroPage", "video", "youtube"].forEach((k) => { if (!p[k]) delete p[k]; });
     if (!p.flip || !p.flip.length) delete p.flip;
