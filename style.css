@@ -372,3 +372,6 @@ html[data-theme="light"] :is(.home-project, .menu) { color: #fff; }
 /* project titles in normal case, tagline in the mono font and smaller */
 .pj-title { text-transform: none; letter-spacing: -0.01em; }
 .pj-tagline { display: block; margin-top: 0.45em; font-family: var(--mono); font-weight: 400; font-size: 0.42em; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--grey); }
+
+/* index page: role of the project in the small mono font (like the menu) */
+.index-row__main > span:last-child:not(:first-child) { display: block; margin-top: 8px; font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: var(--grey); }
