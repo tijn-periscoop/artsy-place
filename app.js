@@ -429,7 +429,15 @@
       here.textContent = names[page] || "Menu";
       pill.append(lg, nv, here);
       hdr.after(pill);
-      const upd = () => pill.classList.toggle("is-collapsed", window.scrollY > 60);
+      // folds away when scrolling down, unfolds again as soon as you scroll up a little
+        let lastY = window.scrollY;
+        const upd = () => {
+          const y = window.scrollY, d = y - lastY;
+          if (y <= 60) pill.classList.remove("is-collapsed");
+          else if (d > 6) pill.classList.add("is-collapsed");
+          else if (d < -6) pill.classList.remove("is-collapsed");
+          if (Math.abs(d) > 6 || y <= 60) lastY = y;
+        };
       window.addEventListener("scroll", upd, { passive: true });
       upd();
       // touch screens: tap the box to open it
@@ -630,10 +638,12 @@
       y = e.clientY;
       // never show the label in or near the menu
       const inMenu = e.clientY < 90 || (e.target.closest && e.target.closest(".site-header, .hdr-pill, .menu, .home-dots"));
-      cur.classList.toggle("is-on", !inMenu && !!(e.target.closest && e.target.closest('a[href^="/project"]')));
+      const onCase = !inMenu && !!(e.target.closest && e.target.closest('a[href^="/project/"]'));
+      cur.classList.toggle("is-on", onCase);
+      document.documentElement.classList.toggle("cur-on", onCase);
       if (!raf) raf = requestAnimationFrame(follow);
     }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
+    document.documentElement.addEventListener("mouseleave", () => { cur.classList.remove("is-on"); document.documentElement.classList.remove("cur-on"); });
   }
 
   // ---------- Page transitions ----------
