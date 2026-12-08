@@ -530,9 +530,19 @@
   );
   document.querySelectorAll("[data-aos]").forEach((el) => io.observe(el));
 
+  // ---------- Photos fade in softly once they have loaded ----------
+  {
+    const loaded = (im) => im.classList.add("is-loaded");
+    document.querySelectorAll("main img").forEach((im) => {
+      if (im.complete && im.naturalWidth) loaded(im);
+      else { im.addEventListener("load", () => loaded(im), { once: true }); im.addEventListener("error", () => loaded(im), { once: true }); }
+    });
+    document.documentElement.classList.add("img-fade");
+  }
+
   // ---------- Vloeiend scrollen (Lenis) ----------
   if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.3 });
     window.__lenis = lenis;
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
