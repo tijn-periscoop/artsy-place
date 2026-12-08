@@ -55,13 +55,18 @@ content:
             type: boolean
           - name: hero
             label: Main photo
-            description: Used on Work, Index and the homepage, and at the top of the project page when there is no video.
+            description: Used on Work, Index and the homepage, and at the top of the project page when there is no video. Older projects use a photo stored elsewhere, so this can look empty while the site still shows a photo; upload one here to replace it.
             type: image
-            required: true
+          - name: heroLink
+            type: string
+            hidden: true
           - name: heroPage
             label: Photo at the top of the project page (optional)
             description: Only if the project page should open with a different photo than the main photo.
             type: image
+          - name: heroPageLink
+            type: string
+            hidden: true
           - name: youtube
             label: YouTube video (optional)
             description: Paste the YouTube link. The video replaces the main photo at the top and on the homepage.
@@ -75,6 +80,10 @@ content:
             description: Add photos here to show the animated flipbook (as in The Edit) instead of the main photo.
             type: image
             list: true
+          - name: flipLinks
+            type: string
+            list: true
+            hidden: true
           - name: gallery
             label: Photos on the project page
             type: object
@@ -85,7 +94,11 @@ content:
             fields:
               - name: image
                 label: Photo
+                description: Older photos are stored elsewhere and can look empty here; they still show on the site. Upload a photo to replace one.
                 type: image
+              - name: link
+                type: string
+                hidden: true
               - name: split
                 label: Two photos joined by a white bar? Show them separately
                 type: boolean
