@@ -12,7 +12,10 @@
   }
   // tidy up what comes out of the CMS: empty fields, full YouTube links, split photos
   const ytId = (v) => { const s = String(v || "").trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : s; };
-  S.projects = (S.projects || []).filter((p) => p && p.title && p.slug);
+  // every project lives at /project/<title-in-lowercase-with-dashes>; "slug" is only kept for old ?p= links
+    const slugify = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b([a-z])[’'`´]/g, "$1-").replace(/[’'`´]/g, "").replace(/[×&+]/g, " x ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    S.projects = (S.projects || []).filter((p) => p && p.title);
+    S.projects.forEach((p) => { p.oldSlug = p.slug; p.slug = slugify(p.title); });
   // uploads are saved as img/uploads/... ; older projects keep their photos in hidden "...Link" fields
   const abs = (u) => (u && !/^(https?:)?\//.test(u) ? "/" + u : u);
   S.projects.forEach((p) => {
@@ -34,7 +37,7 @@
   window.SITE = S;
   const page = document.body.dataset.page;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
+  const projectUrl = (p) => `/project/${p.slug}`;
   const img = (u, w) => (w && /framerusercontent\.com\/images\//.test(u) ? `${u.split("?")[0]}?scale-down-to=${w}` : u);
   const ytSrc = (id) =>
     `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
@@ -328,8 +331,12 @@
 
 
   if (page === "project") {
-    const slug = new URLSearchParams(location.search).get("p");
-    const idx = Math.max(0, S.projects.findIndex((p) => p.slug === slug));
+    // the project comes from the address (/project/<slug>); old links (?p=...) are moved to the new address
+    const old = new URLSearchParams(location.search).get("p");
+    const slug = (location.pathname.match(/^\/project\/([^/]+?)(?:\.html)?\/?$/) || [])[1] || document.body.dataset.slug || "";
+    const found = S.projects.findIndex((p) => p.slug === slug || (old && (p.oldSlug === old || p.slug === old)));
+    const idx = Math.max(0, found);
+    if (found >= 0 && location.pathname !== `/project/${S.projects[idx].slug}`) history.replaceState(null, "", `/project/${S.projects[idx].slug}`);
     const p = S.projects[idx];
     const next = S.projects[(idx + 1) % S.projects.length];
     document.title = `${p.title} – ${S.studio.name}`;
