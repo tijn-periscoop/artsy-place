@@ -387,7 +387,14 @@
             return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(wide ? g : img(g, 1024))}" alt="${esc(p.title)}" loading="lazy"></figure>`;
           })
           .join("")}</section>
-        <section class="project-next"><p class="t-grey">Next project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
+        <section class="project-next">
+          <div class="project-next__head"><p class="project-next__label">Next projects</p><a class="project-next__all" href="/work">All projects</a></div>
+          <div class="work-grid">${[1, 2, 3]
+            .map((k) => S.projects[(idx + k) % S.projects.length])
+            .filter((q, i, arr) => q && q !== p && arr.indexOf(q) === i)
+            .map((q) => `<a class="card" href="${projectUrl(q)}" data-aos><div class="card__media">${media(q, "", 1024)}<div class="card__hover" aria-hidden="true"><span class="card__hover-title">${esc(q.title)}</span><span>${q.year} ${esc(String(q.disciplines || "").split(",")[0])}</span></div></div><h2 class="card__title t-body">${esc(q.title)}</h2></a>`)
+            .join("")}</div>
+        </section>
       </div>`;
 
     main.querySelectorAll(".is-half img").forEach((im) => {
