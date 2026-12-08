@@ -256,7 +256,8 @@
     dotEls.forEach((b, i) =>
       b.addEventListener("click", () => {
         const top = slots[i].getBoundingClientRect().top + window.scrollY;
-        if (window.__lenis) window.__lenis.scrollTo(top);
+        if (window.__homeGo) window.__homeGo(i);
+        else if (window.__lenis) window.__lenis.scrollTo(top);
         else window.scrollTo({ top, behavior: "smooth" });
       })
     );
@@ -540,8 +541,69 @@
     document.documentElement.classList.add("img-fade");
   }
 
+  // ---------- Homepage: one scroll moves to the next project (full-screen slide) ----------
+  if (page === "home") {
+    const slots = [...document.querySelectorAll(".home-slot")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let busy = false, armed = true, lastWheel = 0;
+    const current = () => {
+      let best = 0, d = Infinity;
+      slots.forEach((s, i) => { const x = Math.abs(s.offsetTop - window.scrollY); if (x < d) { d = x; best = i; } });
+      return best;
+    };
+    const go = (i) => {
+      i = Math.max(0, Math.min(slots.length - 1, i));
+      const from = window.scrollY, to = slots[i].offsetTop;
+      if (Math.abs(to - from) < 2) return;
+      if (reduce) { window.scrollTo(0, to); return; }
+      busy = true;
+      const t0 = performance.now(), dur = 900;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, from + (to - from) * ease(p));
+        if (p < 1) requestAnimationFrame(step); else busy = false;
+      };
+      requestAnimationFrame(step);
+    };
+    window.__homeGo = go;
+    window.addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel > 200) armed = true; // a new gesture, not the tail of a trackpad swipe
+      lastWheel = now;
+      if (busy || !armed || Math.abs(e.deltaY) < 3) return;
+      armed = false;
+      go(current() + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+    window.addEventListener("keydown", (e) => {
+      if (e.target.closest && e.target.closest("input, textarea")) return;
+      const k = e.key;
+      let dir = 0;
+      if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) dir = 1;
+      else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) dir = -1;
+      else if (k === "Home") { e.preventDefault(); return go(0); }
+      else if (k === "End") { e.preventDefault(); return go(slots.length - 1); }
+      if (!dir) return;
+      e.preventDefault();
+      if (!busy) go(current() + dir);
+    });
+    let ty = null;
+    window.addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener("touchmove", (e) => { if (ty !== null) e.preventDefault(); }, { passive: false });
+    window.addEventListener("touchend", (e) => {
+      if (ty === null) return;
+      const dy = ty - e.changedTouches[0].clientY;
+      ty = null;
+      if (Math.abs(dy) > 40 && !busy) go(current() + (dy > 0 ? 1 : -1));
+    });
+    let rt;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!busy) window.scrollTo(0, slots[current()].offsetTop); }, 150); });
+  }
+
   // ---------- Vloeiend scrollen (Lenis) ----------
-  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (page !== "home" && window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.3 });
     window.__lenis = lenis;
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
