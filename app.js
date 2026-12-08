@@ -440,8 +440,8 @@
         };
       window.addEventListener("scroll", upd, { passive: true });
       upd();
-      // touch screens: tap the box to open it
-      here.addEventListener("click", () => pill.classList.toggle("is-open"));
+      // click the small page label to unfold the whole menu
+      here.addEventListener("click", () => pill.classList.remove("is-collapsed", "is-open"));
     }
   }
 
