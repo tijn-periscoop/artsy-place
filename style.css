@@ -375,3 +375,10 @@ html[data-theme="light"] :is(.home-project, .menu) { color: #fff; }
 
 /* index page: role of the project in the small mono font (like the menu) */
 .index-row__main > span:last-child:not(:first-child) { display: block; margin-top: 8px; font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: var(--grey); }
+
+/* index: thumbnail of the project next to the cursor */
+.index-thumb { position: fixed; left: 0; top: 0; z-index: 60; width: 220px; aspect-ratio: 4 / 5; margin: -137px 0 0 28px; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.25s ease; will-change: transform; }
+.index-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(0.88); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.index-thumb.is-on { opacity: 1; }
+.index-thumb.is-on img { transform: none; }
+body.index-thumb-on .cursor { opacity: 0 !important; }
