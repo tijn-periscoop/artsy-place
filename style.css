@@ -417,3 +417,13 @@ html:has(.home-stage) { scroll-behavior: auto; }
 .home-slot { position: relative; height: 100vh; overflow: hidden; }
 .home-project, .home-project.is-active { position: absolute; inset: 0; opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition: none; }
 .home-project img, .home-project .flip, .home-project .yt, .home-project.is-active img, .home-project.is-active .flip, .home-project.is-active .yt { transform: none; transition: none; }
+
+
+/* ---------- Cursor: only hide the arrow while the "View case" label is showing ---------- */
+@media (hover: hover) and (pointer: fine) {
+  a[href^="/project"], a[href^="/project"] * { cursor: pointer; }
+  html.cur-on body:not(.index-thumb-on) a[href^="/project/"], html.cur-on body:not(.index-thumb-on) a[href^="/project/"] * { cursor: none; }
+}
+/* menu: the small page label fades in instead of popping */
+.hdr-pill.is-collapsed .nav__here { animation: here-in .35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes here-in { from { opacity: 0; transform: translateX(-6px); } }
