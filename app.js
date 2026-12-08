@@ -256,7 +256,7 @@
     main.innerHTML = `<div class="page">${[...S.projects]
       .sort((a, b) => b.year - a.year)
       .map(
-        (p) => `<a class="index-row t-large" href="${projectUrl(p)}">
+        (p) => `<a class="index-row t-large" href="${projectUrl(p)}" data-thumb="${esc(img(p.hero, 640))}">
           <span class="index-row__main"><span style="display:block">${esc(p.title)}</span><span>${esc(p.disciplines)}</span></span>
           <span class="index-row__year">${p.year}</span></a>`
       )
@@ -443,6 +443,37 @@
     };
     setTheme(document.documentElement.dataset.theme === "light", false);
     if (btn) btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "light", true));
+  }
+
+  // ---------- Index: hovering a project shows its thumbnail next to the cursor ----------
+  if (page === "index" && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const th = document.createElement("div");
+    th.className = "index-thumb";
+    th.setAttribute("aria-hidden", "true");
+    th.innerHTML = '<img alt="">';
+    document.body.appendChild(th);
+    const im = th.firstChild;
+    document.querySelectorAll(".index-row[data-thumb]").forEach((r) => { const pre = new Image(); pre.src = r.dataset.thumb; });
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    const loop = () => {
+      cx += (x - cx) * 0.2;
+      cy += (y - cy) * 0.2;
+      th.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
+    };
+    const show = (state) => { on = state; th.classList.toggle("is-on", state); document.body.classList.toggle("index-thumb-on", state); };
+    document.addEventListener("mousemove", (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      const row = e.target.closest && e.target.closest(".index-row[data-thumb]");
+      if (row) {
+        if (!on) { cx = x; cy = y; }
+        if (im.getAttribute("src") !== row.dataset.thumb) im.src = row.dataset.thumb;
+      }
+      show(!!row);
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => show(false));
   }
 
   // ---------- Scale-in when coming into view ----------
