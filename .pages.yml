@@ -20,6 +20,7 @@ content:
         fields:
           - name: title
             label: Title
+            description: The title also becomes the web address, e.g. Club Hacienda gives tijnbakker.com/project/club-hacienda. Changing the title changes the address.
             type: string
             required: true
           - name: tagline
@@ -27,13 +28,8 @@ content:
             description: Optional. Shown smaller under the title on the project page.
             type: string
           - name: slug
-            label: Web address
-            description: Lowercase letters, numbers and dashes only, e.g. new-balance-grey-days. The page becomes tijnbakker.com/project?p=… Do not change it for existing projects.
             type: string
-            required: true
-            pattern:
-              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-              message: Use lowercase letters, numbers and dashes, e.g. my-new-project
+            hidden: true
           - name: client
             label: Client
             description: Several clients? Separate them with a comma; they are shown under each other.
