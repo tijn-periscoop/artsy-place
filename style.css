@@ -442,3 +442,4 @@ html:has(.home-stage) { scroll-behavior: auto; }
   font-family: var(--grotesk); font-weight: 400; text-transform: none; letter-spacing: -0.015em; line-height: 0.98;
 }
 .ab-statement, .pj-statement { line-height: 0.96; }
+.ab-name { width: auto; white-space: nowrap; }
