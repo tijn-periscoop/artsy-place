@@ -159,7 +159,7 @@
 
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<header class="site-header">${logo}<nav class="nav" aria-label="Main menu">${navLinks}</nav><span class="clock" title="Local time in Amsterdam" aria-label="Local time in Amsterdam"></span>
+    `<header class="site-header">${logo}<nav class="nav" aria-label="Main menu">${navLinks}</nav><span class="clock" title="Local time in Amsterdam" aria-label="Local time in Amsterdam"></span><button class="theme-toggle" type="button" aria-label="Switch to light mode"></button>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
      <div class="menu" aria-hidden="true">
        <div class="menu__top">${logo}<span class="clock" title="Local time in Amsterdam" aria-label="Local time in Amsterdam"></span><button class="menu__close" aria-label="Close menu"><span></span><span></span></button></div>
@@ -425,6 +425,24 @@
         flipTo(i, (state[i] + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length);
       }, 560);
     });
+  }
+
+  // ---------- Day/night switch next to the clock: light grey or dark grey background ----------
+  {
+    const sun = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg>';
+    const moon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.8 10.2A6.2 6.2 0 0 1 5.8 2.2a6.2 6.2 0 1 0 8 8z"/></svg>';
+    const btn = document.querySelector(".theme-toggle");
+    const setTheme = (light, save) => {
+      document.documentElement.dataset.theme = light ? "light" : "dark";
+      if (btn) {
+        btn.innerHTML = light ? moon : sun;
+        btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+        btn.title = light ? "Night" : "Day";
+      }
+      if (save) { try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {} }
+    };
+    setTheme(document.documentElement.dataset.theme === "light", false);
+    if (btn) btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "light", true));
   }
 
   // ---------- Scale-in when coming into view ----------
