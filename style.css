@@ -410,3 +410,10 @@ html.img-fade main img.is-loaded { opacity: 1; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { html.img-fade main img { opacity: 1; transition: none; } [data-aos] { opacity:1; transform:none; transition:none; } .home-project img, .home-project .flip, .home-project .yt { transform:none; transition:none; } }
+
+
+/* ---------- Home: projects slide in as full screens, no fade ---------- */
+html:has(.home-stage) { scroll-behavior: auto; }
+.home-slot { position: relative; height: 100vh; overflow: hidden; }
+.home-project, .home-project.is-active { position: absolute; inset: 0; opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition: none; }
+.home-project img, .home-project .flip, .home-project .yt, .home-project.is-active img, .home-project.is-active .flip, .home-project.is-active .yt { transform: none; transition: none; }
