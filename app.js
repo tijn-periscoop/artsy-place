@@ -322,7 +322,7 @@
             <div><dt>Role:</dt><dd>${roles.map((r) => `<span>${esc(r)}</span>`).join("")}</dd></div>
           </dl>
         </header>
-        <div class="pj-hero">${media(p)}</div>
+        <div class="pj-hero">${media(p.heroPage ? { ...p, flip: null, video: null, youtube: null, hero: p.heroPage } : p)}</div>
         ${statement ? `<section class="pj-intro">
           <p class="pj-statement" data-aos>${esc(statement)}</p>
           ${rest.length ? `<button class="pj-more" aria-expanded="false"><span class="pj-more__label">Read more</span><span class="pj-more__icon">+</span></button>
