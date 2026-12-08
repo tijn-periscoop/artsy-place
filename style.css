@@ -347,3 +347,7 @@ body { font-family: var(--font); }
 .pj-flipduo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 96px); margin: 80px calc(var(--pad) * -1) 16px; padding: clamp(48px, 9vw, 140px) clamp(16px, 6vw, 96px); background: #78a8d4; }
 .pj-flipduo__item { position: relative; aspect-ratio: 4 / 3; }
 @media (max-width: 760px) { .pj-flipduo { grid-template-columns: 1fr; } }
+
+/* gallery: part of an image shown as its own photo (joined photos split at the white bar) */
+.pj-gallery figure.is-piece { aspect-ratio: auto; }
+.pj-gallery figure.is-piece img { inset: 0 auto; height: 100%; max-width: none; object-fit: fill; }
