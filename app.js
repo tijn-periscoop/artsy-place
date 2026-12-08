@@ -316,7 +316,7 @@
     main.innerHTML = `
       <div class="pj">
         <header class="pj-head">
-          <h1 class="pj-title" data-aos>${esc(p.title)}${p.tagline ? `,<br>${esc(p.tagline)}` : ""}</h1>
+          <h1 class="pj-title" data-aos>${esc(p.title)}${p.tagline ? `<span class="pj-tagline">${esc(p.tagline)}</span>` : ""}</h1>
           <dl class="pj-meta" data-aos>
             <div><dt>Client:</dt><dd>${esc(p.client)}</dd></div>
             <div><dt>Year:</dt><dd>${p.year}</dd></div>
