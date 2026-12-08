@@ -1,3 +1,5 @@
+// NOTE: the website now reads its content from content/projects.json and content/studio.json,
+// edited with Pages CMS (app.pagescms.org). This file is only a backup and is no longer kept up to date.
 // =============================================================
 //  Studio Bakker – site content
 //  Edit the studio details and projects here.
