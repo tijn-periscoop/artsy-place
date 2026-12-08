@@ -311,6 +311,7 @@
     const rest = [first.slice(statement.length).trim(), ...intro.slice(1)].filter(Boolean);
     const roles = String(p.disciplines || "").split(/,\s*/).filter(Boolean);
     const n = p.gallery.length;
+    const hasPieces = p.gallery.some((g) => g && g.crop);
 
     main.innerHTML = `
       <div class="pj">
@@ -331,7 +332,14 @@
         ${p.flip ? `<section class="pj-flipduo">${[2, 5].map((k) => `<div class="pj-flipduo__item">${flipbook(p.flip.slice(k).concat(p.flip.slice(0, k)))}</div>`).join("")}</section>` : ""}
         <section class="pj-gallery">${p.gallery
           .map((g, i) => {
-            const wide = i % 3 === 0 || (i === n - 1 && i % 3 === 1);
+            // a gallery item can be { src, crop: [x0, x1, width, height] }: only that part of the image is shown
+            if (g && g.crop) {
+              const [x0, x1, W, H] = g.crop;
+              const w = x1 - x0;
+              return `<figure class="is-piece" style="aspect-ratio:${w} / ${H}" data-aos><img src="${esc(g.src)}" alt="${esc(p.title)}" loading="lazy" style="width:${((W / w) * 100).toFixed(3)}%;left:${((-x0 / w) * 100).toFixed(3)}%"></figure>`;
+            }
+            // with split photos, every whole photo spans the full width so the halves always pair up
+            const wide = hasPieces || i % 3 === 0 || (i === n - 1 && i % 3 === 1);
             return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(wide ? g : img(g, 1024))}" alt="${esc(p.title)}" loading="lazy"></figure>`;
           })
           .join("")}</section>
