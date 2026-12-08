@@ -318,9 +318,10 @@
         <header class="pj-head">
           <h1 class="pj-title" data-aos>${esc(p.title)}${p.tagline ? `<span class="pj-tagline">${esc(p.tagline)}</span>` : ""}</h1>
           <dl class="pj-meta" data-aos>
-            <div><dt>Client:</dt><dd>${esc(p.client)}</dd></div>
+            <div><dt>Client:</dt><dd>${String(p.client || "").split(/,\s*/).filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join("")}</dd></div>
             <div><dt>Year:</dt><dd>${p.year}</dd></div>
             <div><dt>Role:</dt><dd>${roles.map((r) => `<span>${esc(r)}</span>`).join("")}</dd></div>
+            ${p.partners && p.partners.length ? `<div><dt>Partners:</dt><dd>${p.partners.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>` : ""}
           </dl>
         </header>
         <div class="pj-hero">${media(p.heroPage ? { ...p, flip: null, video: null, youtube: null, hero: p.heroPage } : p)}</div>
