@@ -1,6 +1,31 @@
 // Studio Bakker – gedeelde opbouw en effecten
-(function () {
-  const S = window.SITE;
+(async function () {
+  // Content comes from /content/*.json (edited with Pages CMS); data.js is only a fallback
+  const S = { studio: {}, projects: [] };
+  try {
+    const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+    const [studio, projects] = await Promise.all([get("/content/studio.json"), get("/content/projects.json")]);
+    S.studio = studio || {};
+    S.projects = projects || [];
+  } catch (e) {
+    if (window.SITE) Object.assign(S, window.SITE);
+  }
+  // tidy up what comes out of the CMS: empty fields, full YouTube links, split photos
+  const ytId = (v) => { const s = String(v || "").trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : s; };
+  S.projects = (S.projects || []).filter((p) => p && p.title && p.slug);
+  S.projects.forEach((p) => {
+    if (p.youtube) p.youtube = ytId(p.youtube);
+    ["tagline", "heroPage", "video", "youtube"].forEach((k) => { if (!p[k]) delete p[k]; });
+    if (!p.flip || !p.flip.length) delete p.flip;
+    p.partners = (p.partners || []).filter(Boolean);
+    p.intro = (p.intro || []).filter(Boolean);
+    p.gallery = (p.gallery || []).flatMap((g) =>
+      typeof g === "string" ? [g]
+      : g && g.crop ? [g]
+      : g && g.image ? (g.split ? [{ src: g.image, half: "l" }, { src: g.image, half: "r" }] : [g.image])
+      : []);
+  });
+  window.SITE = S;
   const page = document.body.dataset.page;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const projectUrl = (p) => `/project?p=${encodeURIComponent(p.slug)}`;
@@ -311,7 +336,7 @@
     const rest = [first.slice(statement.length).trim(), ...intro.slice(1)].filter(Boolean);
     const roles = String(p.disciplines || "").split(/,\s*/).filter(Boolean);
     const n = p.gallery.length;
-    const hasPieces = p.gallery.some((g) => g && g.crop);
+    const hasPieces = p.gallery.some((g) => g && (g.crop || g.half));
 
     main.innerHTML = `
       <div class="pj">
@@ -334,6 +359,10 @@
         <section class="pj-gallery">${p.gallery
           .map((g, i) => {
             // a gallery item can be { src, crop: [x0, x1, width, height] }: only that part of the image is shown
+            // one photo of a pair that was joined with a white bar: show only the left or right part
+            if (g && g.half) {
+              return `<figure class="is-piece is-half" style="aspect-ratio:3 / 4" data-aos><img src="${esc(g.src)}" alt="${esc(p.title)}" loading="lazy" style="width:204.082%;left:${g.half === "l" ? "0" : "-104.082"}%"></figure>`;
+            }
             if (g && g.crop) {
               const [x0, x1, W, H] = g.crop;
               const w = x1 - x0;
@@ -347,6 +376,10 @@
         <section class="project-next"><p class="t-grey">Next project</p><a class="t-menu" href="${projectUrl(next)}" data-aos>${esc(next.title)}</a></section>
       </div>`;
 
+    main.querySelectorAll(".is-half img").forEach((im) => {
+      const set = () => { if (im.naturalWidth) im.parentElement.style.aspectRatio = `${im.naturalWidth * 0.49} / ${im.naturalHeight}`; };
+      if (im.complete) set(); else im.addEventListener("load", set, { once: true });
+    });
     const more = main.querySelector(".pj-more");
     if (more) {
       more.addEventListener("click", () => {
