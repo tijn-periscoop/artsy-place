@@ -382,3 +382,11 @@ html[data-theme="light"] :is(.home-project, .menu) { color: #fff; }
 .index-thumb.is-on { opacity: 1; }
 .index-thumb.is-on img { transform: none; }
 body.index-thumb-on .cursor { opacity: 0 !important; }
+
+/* project intro: left aligned, normal case, smaller; read more as a small underlined mono link */
+.pj-intro { text-align: left; }
+.pj-statement { margin: 0; max-width: 1000px; text-align: left; text-transform: none; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.01em; }
+.pj-more, .pj-more:hover { margin: 32px 0 0; padding: 0 0 3px; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: var(--white); font-family: var(--mono); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
+.pj-more:hover { opacity: 0.6; }
+.pj-more__icon { display: none; }
+.pj-body { margin-left: 0; margin-right: 0; text-align: left; }
