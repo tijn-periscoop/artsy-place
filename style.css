@@ -427,3 +427,10 @@ html:has(.home-stage) { scroll-behavior: auto; }
 /* menu: the small page label fades in instead of popping */
 .hdr-pill.is-collapsed .nav__here { animation: here-in .35s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes here-in { from { opacity: 0; transform: translateX(-6px); } }
+
+
+/* menu: no more unfolding on hover (it jumped); click the page label to unfold */
+.hdr-pill.is-collapsed:not(.is-open):hover .nav__here { display: inline-block; }
+.hdr-pill.is-collapsed:not(.is-open):hover .nav { margin-left: 0; gap: 0; }
+.hdr-pill.is-collapsed:not(.is-open):hover .nav a { max-width: 0; opacity: 0; }
+.hdr-pill.is-collapsed .nav__here:hover { color: var(--grey); }
