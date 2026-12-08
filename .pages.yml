@@ -1,0 +1,131 @@
+# Pages CMS: the forms for editing tijnbakker.com (https://app.pagescms.org)
+media:
+  input: img/uploads
+  output: /img/uploads
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    fields:
+      - name: projects
+        label: Projects
+        description: The order here is the order on the website. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: tagline
+            label: Tagline
+            description: Optional. Shown smaller under the title on the project page.
+            type: string
+          - name: slug
+            label: Web address
+            description: Lowercase letters, numbers and dashes only, e.g. new-balance-grey-days. The page becomes tijnbakker.com/project?p=… Do not change it for existing projects.
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: Use lowercase letters, numbers and dashes, e.g. my-new-project
+          - name: client
+            label: Client
+            description: Several clients? Separate them with a comma; they are shown under each other.
+            type: string
+          - name: year
+            label: Year
+            type: number
+          - name: disciplines
+            label: Role
+            description: Separate roles with a comma, e.g. Creative Direction, Photography
+            type: string
+          - name: partners
+            label: Partners
+            description: "One partner per item, e.g. Videography: Johan Verhoeven"
+            type: string
+            list: true
+          - name: home
+            label: Show on homepage
+            type: boolean
+          - name: hero
+            label: Main photo
+            description: Used on Work, Index and the homepage, and at the top of the project page when there is no video.
+            type: image
+            required: true
+          - name: heroPage
+            label: Photo at the top of the project page (optional)
+            description: Only if the project page should open with a different photo than the main photo.
+            type: image
+          - name: youtube
+            label: YouTube video (optional)
+            description: Paste the YouTube link. The video replaces the main photo at the top and on the homepage.
+            type: string
+          - name: video
+            label: MP4 video link (optional)
+            description: Direct link to an .mp4 file, used instead of YouTube.
+            type: string
+          - name: flip
+            label: Flipbook photos (optional)
+            description: Add photos here to show the animated flipbook (as in The Edit) instead of the main photo.
+            type: image
+            list: true
+          - name: gallery
+            label: Photos on the project page
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: 'Photo {index}'
+            fields:
+              - name: image
+                label: Photo
+                type: image
+              - name: split
+                label: Two photos joined by a white bar? Show them separately
+                type: boolean
+          - name: intro
+            label: Text
+            description: One block per paragraph. The first sentence is shown large.
+            type: text
+            list: true
+
+  - name: studio
+    label: About and contact
+    type: file
+    path: content/studio.json
+    fields:
+      - name: name
+        label: Studio name
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: about
+        label: About text
+        description: One block per paragraph. The first is shown large, the last under Approach.
+        type: text
+        list: true
+      - name: lists
+        label: Lists on the About page
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: items
+            label: Items
+            type: string
+            list: true
