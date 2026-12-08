@@ -4,6 +4,7 @@
 //  Project order = order on the site (Work, Index, Home).
 //  "home: true" puts a project on the homepage.
 //  "video" (mp4) or "youtube" (video id) is optional and replaces the main image.
+//  Gallery item { src, crop: [x0, x1, width, height] } shows only part of an image (used to split two photos joined by a white bar).
 // =============================================================
 
 const P = "https://periscoopagency.com/wp-content/uploads/";
@@ -60,10 +61,13 @@ window.SITE = {
       hero: "https://framerusercontent.com/images/gBOxqgNjChdFLA7VZ5cqgPjvbmc.jpg",
       youtube: "YXZt0j_KBek",
       gallery: [
-        "https://framerusercontent.com/images/vMGwIstqzsJavBpoQKne8FQ5ciU.webp",
-        "https://framerusercontent.com/images/9EIbj39YbUhrqn8rL42pytHfN6w.webp",
+        { src: "https://framerusercontent.com/images/vMGwIstqzsJavBpoQKne8FQ5ciU.webp", crop: [0, 718, 1456, 1080] },
+        { src: "https://framerusercontent.com/images/vMGwIstqzsJavBpoQKne8FQ5ciU.webp", crop: [738, 1456, 1456, 1080] },
+        { src: "https://framerusercontent.com/images/9EIbj39YbUhrqn8rL42pytHfN6w.webp", crop: [0, 718, 1456, 1080] },
+        { src: "https://framerusercontent.com/images/9EIbj39YbUhrqn8rL42pytHfN6w.webp", crop: [738, 1456, 1456, 1080] },
         "https://framerusercontent.com/images/wTMNsX2g6eRCHLqpDZHNaLbb6BI.webp",
-        "https://framerusercontent.com/images/AJOvA18w01cf2ECBR1JNlmWMb4.webp",
+        { src: "https://framerusercontent.com/images/AJOvA18w01cf2ECBR1JNlmWMb4.webp", crop: [0, 718, 1456, 1080] },
+        { src: "https://framerusercontent.com/images/AJOvA18w01cf2ECBR1JNlmWMb4.webp", crop: [738, 1456, 1456, 1080] },
         "https://framerusercontent.com/images/dsagDwMGfKfswelAqqKR0IIafE.webp",
       ],
       intro: [
@@ -83,11 +87,16 @@ window.SITE = {
       hero: "https://framerusercontent.com/images/JiQztZXsO7hSk15WYOfPCKAhx9g.jpg",
       youtube: "L27oVnTpoLw",
       gallery: [
-        "https://framerusercontent.com/images/mk1rXFVShkbY6wwTlOcBDaIr44.webp",
-        "https://framerusercontent.com/images/a70tyzuuuHoHlG1xktHAGA0dZU.webp",
-        "https://framerusercontent.com/images/rfCHtqqY4d1AcTa4Jd7h7EtOAI.webp",
-        "https://framerusercontent.com/images/cvGrhGahNPCCu5Ff1VRhaSuORo.webp",
-        "https://framerusercontent.com/images/NP33ivhclGD7TMtBbTwwYH3rRmk.webp",
+        { src: "https://framerusercontent.com/images/mk1rXFVShkbY6wwTlOcBDaIr44.webp", crop: [0, 1078, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/mk1rXFVShkbY6wwTlOcBDaIr44.webp", crop: [1115, 2195, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/a70tyzuuuHoHlG1xktHAGA0dZU.webp", crop: [0, 1078, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/a70tyzuuuHoHlG1xktHAGA0dZU.webp", crop: [1115, 2195, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/rfCHtqqY4d1AcTa4Jd7h7EtOAI.webp", crop: [0, 1078, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/rfCHtqqY4d1AcTa4Jd7h7EtOAI.webp", crop: [1115, 2195, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/cvGrhGahNPCCu5Ff1VRhaSuORo.webp", crop: [0, 1078, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/cvGrhGahNPCCu5Ff1VRhaSuORo.webp", crop: [1115, 2195, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/NP33ivhclGD7TMtBbTwwYH3rRmk.webp", crop: [0, 1078, 2195, 1350] },
+        { src: "https://framerusercontent.com/images/NP33ivhclGD7TMtBbTwwYH3rRmk.webp", crop: [1115, 2195, 2195, 1350] },
       ],
       intro: [
         "For adidas, Originals are not a foreign concept. But what does that mean? Originals can exist in all shapes, sizes, times, spaces: unique, the beginning, a pioneer. adidas asked us to explore ‘The Original’: we went the way of music.",
@@ -107,10 +116,14 @@ window.SITE = {
       youtube: "5BGws-Og4Vo",
       gallery: [
         "https://framerusercontent.com/images/lg0cTjJhwW3jMgtuCuEN8DfBdI.webp",
-        "https://framerusercontent.com/images/ptFlIUwo8XJP0cTG07aEh5HCxvw.webp",
-        "https://framerusercontent.com/images/8WdkFb5LFp2D8g6WW1bEJ6ERFd4.webp",
-        "https://framerusercontent.com/images/SuLiQZr608HSokqx7HOmHX0ZeEY.webp",
-        "https://framerusercontent.com/images/KFq0vLaJSlcltxFG6semfZmRfFs.webp",
+        { src: "https://framerusercontent.com/images/ptFlIUwo8XJP0cTG07aEh5HCxvw.webp", crop: [0, 862, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/ptFlIUwo8XJP0cTG07aEh5HCxvw.webp", crop: [880, 1742, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/8WdkFb5LFp2D8g6WW1bEJ6ERFd4.webp", crop: [0, 862, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/8WdkFb5LFp2D8g6WW1bEJ6ERFd4.webp", crop: [880, 1742, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/SuLiQZr608HSokqx7HOmHX0ZeEY.webp", crop: [0, 862, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/SuLiQZr608HSokqx7HOmHX0ZeEY.webp", crop: [880, 1742, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/KFq0vLaJSlcltxFG6semfZmRfFs.webp", crop: [0, 862, 1742, 1080] },
+        { src: "https://framerusercontent.com/images/KFq0vLaJSlcltxFG6semfZmRfFs.webp", crop: [880, 1742, 1742, 1080] },
       ],
       intro: [
         "Meet Tom. He collects leftovers… industrial ones.",
@@ -147,10 +160,14 @@ window.SITE = {
       hero: "https://framerusercontent.com/images/TTOzBdxAQvV41QSxdYykKV7k.jpg",
       youtube: "o-VmV1TfuwI",
       gallery: [
-        "https://framerusercontent.com/images/CDt4WGLN25UFVL4B2TlLisp187o.webp",
-        "https://framerusercontent.com/images/VH3hVL5eTGdAn89c2RTW0ye4.webp",
-        "https://framerusercontent.com/images/crSILzbIcPMYTiKlqPB7TUL3Q.webp",
-        "https://framerusercontent.com/images/BhJknTXkqx3oavSeBFSzOj9sY.webp",
+        { src: "https://framerusercontent.com/images/CDt4WGLN25UFVL4B2TlLisp187o.webp", crop: [0, 862, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/CDt4WGLN25UFVL4B2TlLisp187o.webp", crop: [898, 1760, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/VH3hVL5eTGdAn89c2RTW0ye4.webp", crop: [0, 862, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/VH3hVL5eTGdAn89c2RTW0ye4.webp", crop: [898, 1760, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/crSILzbIcPMYTiKlqPB7TUL3Q.webp", crop: [0, 862, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/crSILzbIcPMYTiKlqPB7TUL3Q.webp", crop: [898, 1760, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/BhJknTXkqx3oavSeBFSzOj9sY.webp", crop: [0, 862, 1760, 1080] },
+        { src: "https://framerusercontent.com/images/BhJknTXkqx3oavSeBFSzOj9sY.webp", crop: [898, 1760, 1760, 1080] },
       ],
       intro: [
         "The PUMA Speedcat is a fast little beast. Fast on track, fast on your feet, fast in life. So what’s the way to throw it out in the world?",
