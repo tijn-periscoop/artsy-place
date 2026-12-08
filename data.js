@@ -4,6 +4,7 @@
 //  Project order = order on the site (Work, Index, Home).
 //  "home: true" puts a project on the homepage.
 //  "video" (mp4) or "youtube" (video id) is optional and replaces the main image.
+//  "partners" lists the people you worked with, e.g. ["Videography: Johan Verhoeven", "Photography: Tijn Bakker"].
 //  Gallery item { src, crop: [x0, x1, width, height] } shows only part of an image (used to split two photos joined by a white bar).
 // =============================================================
 
@@ -35,6 +36,7 @@ window.SITE = {
       client: "Calico Club /",
       disciplines: "Creative Direction, Fashion Design",
       year: 2025,
+      partners: [],
       home: true,
       hero: "https://framerusercontent.com/images/awytC7Rk53fNwXDWuuraqX2FJXo.jpg",
       youtube: "duS30s3R-1k",
@@ -57,6 +59,7 @@ window.SITE = {
       client: "Calico Club, New Balance",
       disciplines: "Creative Direction",
       year: 2025,
+      partners: [],
       home: true,
       hero: "https://framerusercontent.com/images/gBOxqgNjChdFLA7VZ5cqgPjvbmc.jpg",
       youtube: "YXZt0j_KBek",
@@ -83,6 +86,7 @@ window.SITE = {
       client: "adidas Originals, Calico Club",
       disciplines: "Creative Direction",
       year: 2025,
+      partners: [],
       home: true,
       hero: "https://framerusercontent.com/images/JiQztZXsO7hSk15WYOfPCKAhx9g.jpg",
       youtube: "L27oVnTpoLw",
@@ -111,6 +115,7 @@ window.SITE = {
       client: "Clarks Originals, Calico Club",
       disciplines: "Art Direction, Fashion Design, Photography",
       year: 2025,
+      partners: [],
       home: true,
       hero: "https://framerusercontent.com/images/MXurTVCUrESG69H5LR9EMCSuuA.jpg",
       youtube: "5BGws-Og4Vo",
@@ -138,6 +143,7 @@ window.SITE = {
       client: "adidas Originals, Calico Club",
       disciplines: "Creative Direction, Graphic Design, Photography, Stand Design",
       year: 2026,
+      partners: [],
       home: true,
       hero: P + "2026/06/MERCADO_1.jpg",
       video: P + "2026/06/CALICO-WORLD-CUP-V4-16x9-1.mp4",
@@ -156,6 +162,7 @@ window.SITE = {
       client: "PUMA, Calico Club",
       disciplines: "Creative Direction, Photography",
       year: 2025,
+      partners: [],
       home: true,
       hero: "https://framerusercontent.com/images/TTOzBdxAQvV41QSxdYykKV7k.jpg",
       youtube: "o-VmV1TfuwI",
@@ -181,6 +188,7 @@ window.SITE = {
       client: "Jack Daniel’s",
       disciplines: "Fashion Design",
       year: 2025,
+      partners: [],
       home: true,
       hero: P + "2025/11/JD_PERISCOOP_2.jpg",
       video: P + "2025/11/JD_Franky_CD_10_16x9_h264.mp4",
@@ -198,6 +206,7 @@ window.SITE = {
       client: "Make a Mark",
       disciplines: "Graphic Design",
       year: 2025,
+      partners: [],
       home: true,
       hero: P + "2025/08/MAM_1.jpg",
       video: P + "2025/08/MakeAMark-VID_V6.mp4",
@@ -215,6 +224,7 @@ window.SITE = {
       client: "Calico Club",
       disciplines: "Photography, Art direction",
       year: 2025,
+      partners: [],
       home: true,
       hero: "/img/calico-club-edit/edit-women.jpg",
       // animated flipbook in the style of From Form: photos cut into strips that flip separately
@@ -253,6 +263,7 @@ window.SITE = {
       client: "PUMA, Calico Club",
       disciplines: "Film",
       year: 2026,
+      partners: [],
       home: false,
       hero: "https://framerusercontent.com/images/jUNeJD9GQmppoqW3m4PE00V44.webp",
       gallery: [
@@ -274,6 +285,7 @@ window.SITE = {
       client: "New Balance, Calico Club",
       disciplines: "Retail Design, Spatial Design, Photography",
       year: 2026,
+      partners: [],
       home: true,
       hero: P + "2026/06/GREYDAYS_1.jpg",
       gallery: ["2026/06/GREYDAYS_2.jpg", "2026/06/GREYDAYS_3-1.jpg", "2026/06/GREYDAYS_4.jpg", "2026/06/GREYDAYS_5.jpg", "2026/06/nb-gd-selection.webp"].map((s) => P + s),
@@ -291,6 +303,7 @@ window.SITE = {
       client: "Atelier Vesper",
       disciplines: "Graphic Design",
       year: 2024,
+      partners: [],
       home: false,
       hero: P + "2025/02/inspired-bylife.jpg",
       // photo at the top of the project page (the hero above stays on Work and the homepage)
@@ -309,6 +322,7 @@ window.SITE = {
       client: "Marc O’Polo",
       disciplines: "Graphic Design",
       year: 2023,
+      partners: [],
       home: false,
       hero: P + "2024/08/MARC-O-POLO-1-scaled.jpg",
       // photo at the top of the project page (the hero above stays on Work and the homepage)
