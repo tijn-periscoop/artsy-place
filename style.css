@@ -368,3 +368,7 @@ html[data-theme="light"] .ab-row, html[data-theme="light"] .ab-block { border-to
 /* parts on top of photos and video, and the blended header, keep their light-on-dark colours */
 html[data-theme="light"] :is(.site-header, .hdr-pill, .home-dots, .home-project, .menu, .card__hover, .cursor) { --white: #fff; --black: #000; --grey: #8c8c8c; --line: rgba(255, 255, 255, 0.18); }
 html[data-theme="light"] :is(.home-project, .menu) { color: #fff; }
+
+/* project titles in normal case, tagline in the mono font and smaller */
+.pj-title { text-transform: none; letter-spacing: -0.01em; }
+.pj-tagline { display: block; margin-top: 0.45em; font-family: var(--mono); font-weight: 400; font-size: 0.42em; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--grey); }
