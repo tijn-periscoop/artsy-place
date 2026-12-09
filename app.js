@@ -241,7 +241,7 @@
     main.innerHTML = `<div class="home-stage">${list
       .map(
         (p, i) => `<section class="home-slot">
-          <a class="home-project${i === 0 ? " is-active" : ""}" href="${projectUrl(p)}">${media(p)}
+          <a class="home-project" href="${projectUrl(p)}">${media(p)}
           <span class="home-project__title t-large">${esc(p.title)}</span></a></section>`
       )
       .join("")}</div>`;
@@ -275,7 +275,8 @@
     };
     window.addEventListener("scroll", swap, { passive: true });
     window.addEventListener("resize", swap);
-    swap();
+    // wait two frames so the first project also sharpens from blurred on load (after Slaps)
+    requestAnimationFrame(() => requestAnimationFrame(swap));
   }
 
   if (page === "work") {
@@ -630,7 +631,7 @@
     const cur = document.createElement("div");
     cur.className = "cursor";
     cur.setAttribute("aria-hidden", "true");
-    cur.innerHTML = "<span>View case</span>";
+    cur.innerHTML = "<span>[ View case ]</span>";
     document.body.appendChild(cur);
     let x = -100, y = -100, cx = -100, cy = -100, raf = 0;
     const follow = () => {
