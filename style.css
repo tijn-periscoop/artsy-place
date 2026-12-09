@@ -462,3 +462,19 @@ html:has(.home-stage) { scroll-behavior: auto; }
 @media (max-width: 809px) {
   .project-next .card { flex-basis: 80%; }
 }
+
+/* ---------- Home: video blurred until its project is in view, then sharpens (after Slaps) ---------- */
+.home-stage .home-project > :not(.home-project__title) {
+  filter: blur(30px); transform: scale(1.1);
+  transition: filter 2s cubic-bezier(0.005, 0.985, 0.22, 1), transform 2s cubic-bezier(0.005, 0.985, 0.22, 1);
+  will-change: filter, transform;
+}
+.home-stage .home-project.is-active > :not(.home-project__title) { filter: blur(0); transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-stage .home-project > :not(.home-project__title) { filter: none; transform: none; transition: none; }
+}
+
+/* ---------- Cursor: "[ VIEW CASE ]" as plain mono text, no box (after Slaps) ---------- */
+.cursor { mix-blend-mode: difference; }
+.cursor span { padding: 0; border-radius: 0; background: none; color: #fff; font-size: 13px; letter-spacing: 0.04em; transform: translate(-50%, -50%); transition: opacity 0.3s linear; }
+.cursor.is-on span { transform: translate(-50%, -50%); }
