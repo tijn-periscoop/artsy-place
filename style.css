@@ -452,3 +452,13 @@ html:has(.home-stage) { scroll-behavior: auto; }
 .project-next .project-next__all:hover { color: var(--white); opacity: 0.6; }
 .project-next .work-grid { padding-top: 24px; }
 .project-next .card { display: block; margin-top: 0; }
+
+/* ---------- Next projects as a swipe slider on phone and tablet ---------- */
+@media (max-width: 999px) {
+  .project-next .work-grid { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); margin: 0 calc(var(--pad) * -1); padding: 24px var(--pad) 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .project-next .work-grid::-webkit-scrollbar { display: none; }
+  .project-next .card { flex: 0 0 44%; scroll-snap-align: start; }
+}
+@media (max-width: 809px) {
+  .project-next .card { flex-basis: 80%; }
+}
