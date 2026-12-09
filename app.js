@@ -267,7 +267,8 @@
         const r = s.getBoundingClientRect();
         const active = r.top <= mid && r.bottom > mid;
         dotEls[i].classList.toggle("is-active", active);
-        s.firstElementChild.classList.toggle("is-active", active);
+        // sharpen only once the slide has landed, so the blur never runs during the scroll
+        if (!window.__homeBusy) s.firstElementChild.classList.toggle("is-active", active);
         // also run the slots just above and below, so the next video is already playing when you get there
         const near = r.top < window.innerHeight * 2 && r.bottom > -window.innerHeight;
         if (s._on !== near) { s._on = near; (near ? mediaOn : mediaOff)(mediaOf(s)); }
@@ -573,12 +574,12 @@
       const from = window.scrollY, to = slots[i].offsetTop;
       if (Math.abs(to - from) < 2) return;
       if (reduce) { window.scrollTo(0, to); return; }
-      busy = true;
+      busy = window.__homeBusy = true;
       const t0 = performance.now(), dur = 900;
       const step = (now) => {
         const p = Math.min(1, (now - t0) / dur);
         window.scrollTo(0, from + (to - from) * ease(p));
-        if (p < 1) requestAnimationFrame(step); else busy = false;
+        if (p < 1) requestAnimationFrame(step); else { busy = window.__homeBusy = false; window.dispatchEvent(new Event("scroll")); }
       };
       requestAnimationFrame(step);
     };
