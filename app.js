@@ -22,7 +22,7 @@
     p.hero = abs(p.hero || p.heroLink);
     p.heroPage = abs(p.heroPage || p.heroPageLink);
     p.flip = (p.flip && p.flip.length ? p.flip : p.flipLinks || []).map(abs);
-    p.gallery = (p.gallery || []).map((g) => (g && typeof g === "object" && !g.crop ? { ...g, image: abs(g.image || g.link), video: abs(g.video), youtube: g.youtube ? ytId(g.youtube) : "" } : g));
+    p.gallery = (p.gallery || []).map((g) => (g && typeof g === "object" && !g.crop ? { ...g, image: abs(g.image || g.link), video: abs(g.video), youtube: g.youtube ? ytId(g.youtube) : "", story: !!(g.story || /\/shorts\//.test(g.youtube || "")) } : g));
     if (p.youtube) p.youtube = ytId(p.youtube);
     ["tagline", "heroPage", "video", "youtube"].forEach((k) => { if (!p[k]) delete p[k]; });
     if (!p.flip || !p.flip.length) delete p.flip;
@@ -31,7 +31,7 @@
     p.gallery = (p.gallery || []).flatMap((g) =>
       typeof g === "string" ? [g]
       : g && g.crop ? [g]
-      : g && (g.video || g.youtube) ? [{ video: g.video, youtube: g.youtube, poster: g.image }]
+      : g && (g.video || g.youtube) ? [{ video: g.video, youtube: g.youtube, story: g.story, poster: g.image }]
       : g && g.image ? (g.split ? [{ src: g.image, half: "l" }, { src: g.image, half: "r" }] : g.row ? [{ src: g.image, row: true }] : [g.image])
       : []);
   });
@@ -396,8 +396,8 @@
           .map((g, i) => {
             if (g && g.run) {
               return `<div class="pj-vrow${g.run.length === 1 ? " is-single" : ""}" data-aos>${g.run.map((v) => v.youtube
-                ? `<figure class="is-video" style="--ar:1.7778"><div class="yt" style="background-image:url('${esc(v.poster || `https://i.ytimg.com/vi/${encodeURIComponent(v.youtube)}/hqdefault.jpg`)}')"><iframe data-src="${ytSrc(v.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div></figure>`
-                : `<figure class="is-video" style="--ar:0.5625"><video data-src="${esc(v.video)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`).join("")}</div>`;
+                ? `<figure class="is-video" style="--ar:${v.story ? "0.5625" : "1.7778"}"><div class="yt" style="background-image:url('${esc(v.poster || `https://i.ytimg.com/vi/${encodeURIComponent(v.youtube)}/hqdefault.jpg`)}')"><iframe data-src="${ytSrc(v.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div></figure>`
+                : `<figure class="is-video" style="--ar:0.5625"${v.story ? " data-story" : ""}><video data-src="${esc(v.video)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`).join("")}</div>`;
             }
             if (g && g.prow) {
               return `<div class="pj-vrow${g.prow.length === 1 ? " is-single" : ""}" data-aos>${g.prow.map((x) => `<figure class="is-photo" style="--ar:0.5625"><img src="${esc(x.src)}" alt="${esc(p.title)}" loading="lazy"></figure>`).join("")}</div>`;
@@ -430,7 +430,8 @@
 
     // every video keeps its own shape: read it from the file (vertical 9:16 until it is known)
     main.querySelectorAll(".pj-vrow video").forEach((v) => {
-      const set = () => { if (v.videoWidth) v.parentElement.style.setProperty("--ar", (v.videoWidth / v.videoHeight).toFixed(4)); };
+      // "story format" videos stay 9:16 (the sides are cropped), all others take the shape of the file
+      const set = () => { if (v.videoWidth && !v.parentElement.hasAttribute("data-story")) v.parentElement.style.setProperty("--ar", (v.videoWidth / v.videoHeight).toFixed(4)); };
       if (v.readyState >= 1) set(); else v.addEventListener("loadedmetadata", set, { once: true });
     });
     main.querySelectorAll(".pj-vrow img").forEach((im) => {
