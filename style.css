@@ -473,10 +473,10 @@ html:has(.home-stage) { scroll-behavior: auto; }
 
 /* project page: uploaded videos between the photos */
 .pj-gallery video { position: absolute; inset: 0; }
-/* videos that follow each other sit side by side in one full-width row (e.g. three vertical videos) */
-.pj-vrow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 10px; align-items: start; }
-.pj-gallery .pj-vrow figure { aspect-ratio: 9 / 16; }
-.pj-gallery .pj-vrow[style*="--n:1"] figure { aspect-ratio: 16 / 9; }
+/* videos: always first on the project page, in rows of at most three, each in its own shape (heights line up) */
+.pj-vrow { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; }
+.pj-gallery .pj-vrow figure { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); }
+.pj-gallery .pj-vrow.is-single figure { flex: 0 1 auto; width: 100%; max-width: calc(88vh * var(--ar)); margin: 0 auto; }
 @media (max-width: 809px) { .pj-vrow { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) {
   .home-stage .home-project > :not(.home-project__title) { filter: none; transform: none; transition: none; }
