@@ -105,6 +105,10 @@ content:
                 label: YouTube video (optional)
                 description: Paste a YouTube link. It is shown instead of the photo and plays silently. Videos always come first on the project page.
                 type: string
+              - name: story
+                label: Story format (9:16)
+                description: Show this video upright, like a story or a YouTube Short. The sides of a landscape video are cropped. YouTube Shorts links get this automatically.
+                type: boolean
               - name: split
                 label: Two photos joined by a white bar? Show them separately
                 type: boolean
