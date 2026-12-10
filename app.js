@@ -352,23 +352,17 @@
     const statement = m ? m[0] : first;
     const rest = [first.slice(statement.length).trim(), ...intro.slice(1)].filter(Boolean);
     const roles = String(p.disciplines || "").split(/,\s*/).filter(Boolean);
-    // videos always come first, each in its own shape; then the photos.
-    // Uploaded videos sit in rows of at most three (4 = 2 + 2, 5 = 3 + 2), YouTube videos (always landscape) in rows of at most two.
+    // videos (uploaded and YouTube) always come first, each in its own shape, in rows of at most three
+    // (4 = 2 + 2, 5 = 3 + 2); then the photos
     const isVid = (g) => g && (g.video || g.youtube);
     const items = [];
     const vids = p.gallery.filter(isVid);
-    for (let a = 0; a < vids.length; ) {
-      let b = a;
-      while (b < vids.length && !!vids[b].youtube === !!vids[a].youtube) b++;
-      const group = vids.slice(a, b), max = vids[a].youtube ? 2 : 3, rows = Math.ceil(group.length / max);
-      for (let r = 0, k = 0; r < rows; r++) {
-        const len = Math.ceil((group.length - k) / (rows - r));
-        items.push({ run: group.slice(k, k + len) });
-        k += len;
-      }
-      a = b;
+    const vrows = Math.ceil(vids.length / 3);
+    for (let r = 0, k = 0; r < vrows; r++) {
+      const len = Math.ceil((vids.length - k) / (vrows - r));
+      items.push({ run: vids.slice(k, k + len) });
+      k += len;
     }
-    const vrows = items.length;
     p.gallery.forEach((g) => { if (!isVid(g)) items.push(g); });
     const n = items.length - vrows; // number of photos
     const hasPieces = p.gallery.some((g) => g && (g.crop || g.half));
