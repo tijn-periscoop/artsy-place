@@ -464,12 +464,15 @@ html:has(.home-stage) { scroll-behavior: auto; }
 }
 
 /* ---------- Home: video blurred until its project is in view, then sharpens (after Slaps) ---------- */
-.home-stage .home-project > :not(.home-project__title) {
-  filter: blur(30px); transform: scale(1.1);
+/* only the project coming in animates; the one you leave blurs instantly (it is off screen by then) */
+.home-stage .home-project > :not(.home-project__title) { filter: blur(30px); transform: scale(1.1); }
+.home-stage .home-project.is-active > :not(.home-project__title) {
+  filter: blur(0); transform: none;
   transition: filter 2s cubic-bezier(0.005, 0.985, 0.22, 1), transform 2s cubic-bezier(0.005, 0.985, 0.22, 1);
-  will-change: filter, transform;
 }
-.home-stage .home-project.is-active > :not(.home-project__title) { filter: blur(0); transform: none; }
+
+/* project page: uploaded videos between the photos */
+.pj-gallery video { position: absolute; inset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .home-stage .home-project > :not(.home-project__title) { filter: none; transform: none; transition: none; }
 }
