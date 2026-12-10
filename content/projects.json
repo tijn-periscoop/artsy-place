@@ -140,19 +140,18 @@
       "gallery": [
         {
           "youtube": "https://www.youtube.com/watch?v=dDAwxooL0YA",
-          "split": false
+          "split": false,
+          "story": true
         },
         {
           "youtube": "https://www.youtube.com/watch?v=w6tRVfttEFE",
-          "split": false
+          "split": false,
+          "story": true
         },
         {
           "youtube": "https://www.youtube.com/watch?v=xMTi3fsycGM",
-          "split": false
-        },
-        {
-          "link": "https://cdn11.bigcommerce.com/s-c2zumi2cja/images/stencil/original/image-manager/eindejaarsliefde1.png",
-          "split": false
+          "split": false,
+          "story": true
         },
         {
           "link": "https://periscoopagency.com/wp-content/uploads/2025/01/12.jpg",
