@@ -95,6 +95,12 @@ content:
               - name: link
                 type: string
                 hidden: true
+              - name: video
+                label: Video (optional)
+                description: Upload an MP4 (best under 20 MB). It is shown instead of the photo and plays silently on a loop. The photo above is optional; it shows while the video loads.
+                type: file
+                options:
+                  extensions: [mp4, webm]
               - name: split
                 label: Two photos joined by a white bar? Show them separately
                 type: boolean
