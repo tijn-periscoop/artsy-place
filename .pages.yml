@@ -108,6 +108,10 @@ content:
               - name: split
                 label: Two photos joined by a white bar? Show them separately
                 type: boolean
+              - name: row
+                label: Side by side
+                description: Tick this on two or three photos that follow each other to show them next to each other in their own shape, like stories.
+                type: boolean
           - name: intro
             label: Text
             description: One block per paragraph. The first sentence is shown large.
