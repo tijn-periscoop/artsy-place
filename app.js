@@ -352,7 +352,14 @@
     const statement = m ? m[0] : first;
     const rest = [first.slice(statement.length).trim(), ...intro.slice(1)].filter(Boolean);
     const roles = String(p.disciplines || "").split(/,\s*/).filter(Boolean);
-    const n = p.gallery.length;
+    // videos that follow each other form one full-width row (three vertical videos side by side, like a triptych)
+    const items = [];
+    p.gallery.forEach((g) => {
+      const last = items[items.length - 1];
+      if (g && g.video) { if (last && last.run) last.run.push(g); else items.push({ run: [g] }); }
+      else items.push(g);
+    });
+    const n = items.length;
     const hasPieces = p.gallery.some((g) => g && (g.crop || g.half));
 
     main.innerHTML = `
@@ -373,8 +380,11 @@
           <div class="pj-body">${rest.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
         </section>` : ""}
         ${p.flip ? `<section class="pj-flipduo">${[2, 5].map((k) => `<div class="pj-flipduo__item">${flipbook(p.flip.slice(k).concat(p.flip.slice(0, k)))}</div>`).join("")}</section>` : ""}
-        <section class="pj-gallery">${p.gallery
+        <section class="pj-gallery">${items
           .map((g, i) => {
+            if (g && g.run) {
+              return `<div class="pj-vrow" style="--n:${g.run.length}" data-aos>${g.run.map((v) => `<figure class="is-video"><video data-src="${esc(v.video)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`).join("")}</div>`;
+            }
             // a gallery item can be { src, crop: [x0, x1, width, height] }: only that part of the image is shown
             // one photo of a pair that was joined with a white bar: show only the left or right part
             if (g && g.half) {
@@ -387,10 +397,6 @@
             }
             // with split photos, every whole photo spans the full width so the halves always pair up
             const wide = hasPieces || i % 3 === 0 || (i === n - 1 && i % 3 === 1);
-            // an uploaded MP4 between the photos: plays silently on a loop while it is on screen
-            if (g && g.video) {
-              return `<figure class="${wide ? "is-wide " : ""}is-video" data-aos><video data-src="${esc(g.video)}"${g.poster ? ` poster="${esc(g.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`;
-            }
             return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(wide ? g : img(g, 1024))}" alt="${esc(p.title)}" loading="lazy"></figure>`;
           })
           .join("")}</section>
@@ -404,6 +410,10 @@
         </section>
       </div>`;
 
+    // a video row takes the shape of its videos once they are known (vertical 9:16 until then)
+    main.querySelectorAll(".pj-vrow video").forEach((v) =>
+      v.addEventListener("loadedmetadata", () => { if (v.videoWidth) v.parentElement.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; }, { once: true })
+    );
     main.querySelectorAll(".is-half img").forEach((im) => {
       const set = () => { if (im.naturalWidth) im.parentElement.style.aspectRatio = `${im.naturalWidth * 0.49} / ${im.naturalHeight}`; };
       if (im.complete) set(); else im.addEventListener("load", set, { once: true });
