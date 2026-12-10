@@ -156,22 +156,21 @@
         },
         {
           "link": "https://periscoopagency.com/wp-content/uploads/2025/01/12.jpg",
-          "split": false
+          "split": false,
+          "row": true
         },
         {
           "link": "https://periscoopagency.com/wp-content/uploads/2025/01/13.jpg",
-          "split": false
-        },
-        {
-          "link": "https://periscoopagency.com/wp-content/uploads/2025/01/yayo-coco.jpg",
-          "split": false
+          "split": false,
+          "row": true
         },
         {
           "link": "https://periscoopagency.com/wp-content/uploads/2025/01/11.jpg",
-          "split": false
+          "split": false,
+          "row": true
         },
         {
-          "link": "https://cdn11.bigcommerce.com/s-c2zumi2cja/images/stencil/original/image-manager/ederik1.png",
+          "link": "https://periscoopagency.com/wp-content/uploads/2025/01/yayo-coco.jpg",
           "split": false
         }
       ],
