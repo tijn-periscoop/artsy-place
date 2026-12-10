@@ -32,7 +32,7 @@
       typeof g === "string" ? [g]
       : g && g.crop ? [g]
       : g && (g.video || g.youtube) ? [{ video: g.video, youtube: g.youtube, poster: g.image }]
-      : g && g.image ? (g.split ? [{ src: g.image, half: "l" }, { src: g.image, half: "r" }] : [g.image])
+      : g && g.image ? (g.split ? [{ src: g.image, half: "l" }, { src: g.image, half: "r" }] : g.row ? [{ src: g.image, row: true }] : [g.image])
       : []);
   });
   window.SITE = S;
@@ -363,8 +363,15 @@
       items.push({ run: vids.slice(k, k + len) });
       k += len;
     }
-    p.gallery.forEach((g) => { if (!isVid(g)) items.push(g); });
-    const n = items.length - vrows; // number of photos
+    // photos marked "side by side" that follow each other form a row too (at most three), in their own shape
+    p.gallery.forEach((g) => {
+      if (isVid(g)) return;
+      const last = items[items.length - 1];
+      if (g && g.row) { if (last && last.prow && last.prow.length < 3) last.prow.push(g); else items.push({ prow: [g] }); }
+      else items.push(g);
+    });
+    const n = items.filter((g) => !(g && (g.run || g.prow))).length; // number of photos in the normal rhythm
+    let pi = -1;
     const hasPieces = p.gallery.some((g) => g && (g.crop || g.half));
 
     main.innerHTML = `
@@ -392,7 +399,10 @@
                 ? `<figure class="is-video" style="--ar:1.7778"><div class="yt" style="background-image:url('${esc(v.poster || `https://i.ytimg.com/vi/${encodeURIComponent(v.youtube)}/hqdefault.jpg`)}')"><iframe data-src="${ytSrc(v.youtube)}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe></div></figure>`
                 : `<figure class="is-video" style="--ar:0.5625"><video data-src="${esc(v.video)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`).join("")}</div>`;
             }
-            i -= vrows; // count photos only, so the wide/pair rhythm of the photos stays the same
+            if (g && g.prow) {
+              return `<div class="pj-vrow${g.prow.length === 1 ? " is-single" : ""}" data-aos>${g.prow.map((x) => `<figure class="is-photo" style="--ar:0.5625"><img src="${esc(x.src)}" alt="${esc(p.title)}" loading="lazy"></figure>`).join("")}</div>`;
+            }
+            i = ++pi; // count normal photos only, so the wide/pair rhythm of the photos stays the same
             // a gallery item can be { src, crop: [x0, x1, width, height] }: only that part of the image is shown
             // one photo of a pair that was joined with a white bar: show only the left or right part
             if (g && g.half) {
@@ -422,6 +432,10 @@
     main.querySelectorAll(".pj-vrow video").forEach((v) => {
       const set = () => { if (v.videoWidth) v.parentElement.style.setProperty("--ar", (v.videoWidth / v.videoHeight).toFixed(4)); };
       if (v.readyState >= 1) set(); else v.addEventListener("loadedmetadata", set, { once: true });
+    });
+    main.querySelectorAll(".pj-vrow img").forEach((im) => {
+      const set = () => { if (im.naturalWidth) im.parentElement.style.setProperty("--ar", (im.naturalWidth / im.naturalHeight).toFixed(4)); };
+      if (im.complete) set(); else im.addEventListener("load", set, { once: true });
     });
     main.querySelectorAll(".is-half img").forEach((im) => {
       const set = () => { if (im.naturalWidth) im.parentElement.style.aspectRatio = `${im.naturalWidth * 0.49} / ${im.naturalHeight}`; };
