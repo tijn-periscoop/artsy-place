@@ -22,7 +22,7 @@
     p.hero = abs(p.hero || p.heroLink);
     p.heroPage = abs(p.heroPage || p.heroPageLink);
     p.flip = (p.flip && p.flip.length ? p.flip : p.flipLinks || []).map(abs);
-    p.gallery = (p.gallery || []).map((g) => (g && typeof g === "object" && !g.crop ? { ...g, image: abs(g.image || g.link) } : g));
+    p.gallery = (p.gallery || []).map((g) => (g && typeof g === "object" && !g.crop ? { ...g, image: abs(g.image || g.link), video: abs(g.video) } : g));
     if (p.youtube) p.youtube = ytId(p.youtube);
     ["tagline", "heroPage", "video", "youtube"].forEach((k) => { if (!p[k]) delete p[k]; });
     if (!p.flip || !p.flip.length) delete p.flip;
@@ -31,6 +31,7 @@
     p.gallery = (p.gallery || []).flatMap((g) =>
       typeof g === "string" ? [g]
       : g && g.crop ? [g]
+      : g && g.video ? [{ video: g.video, poster: g.image }]
       : g && g.image ? (g.split ? [{ src: g.image, half: "l" }, { src: g.image, half: "r" }] : [g.image])
       : []);
   });
@@ -386,6 +387,10 @@
             }
             // with split photos, every whole photo spans the full width so the halves always pair up
             const wide = hasPieces || i % 3 === 0 || (i === n - 1 && i % 3 === 1);
+            // an uploaded MP4 between the photos: plays silently on a loop while it is on screen
+            if (g && g.video) {
+              return `<figure class="${wide ? "is-wide " : ""}is-video" data-aos><video data-src="${esc(g.video)}"${g.poster ? ` poster="${esc(g.poster)}"` : ""} muted loop playsinline preload="none"></video></figure>`;
+            }
             return `<figure class="${wide ? "is-wide" : ""}" data-aos><img src="${esc(wide ? g : img(g, 1024))}" alt="${esc(p.title)}" loading="lazy"></figure>`;
           })
           .join("")}</section>
